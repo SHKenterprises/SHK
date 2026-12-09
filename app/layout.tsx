@@ -4,13 +4,12 @@ import { SvgSprite } from "@/components/SvgSprite";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistDrawer } from "@/components/WishlistDrawer";
 import { AuthProvider } from "@/context/AuthContext";
-import { AuthModal } from "@/components/AuthModal";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://shkauto.com"),
-  title: "S.H.K ENTERPRISES | High-Performance Two-Wheeler Batteries",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://shkenterprises.in"),
+  title: "SHK ENTERPRISES | Wear Your Attitude — Luxury Fashion & Streetwear",
   description:
-    "Order 100% genuine Nexcolle™ High-Performance Maintenance-Free Two-Wheeler Batteries online. Direct pan-India dispatch and wholesale trade pricing.",
+    "Discover premium streetwear, oversized tees, heavyweight hoodies, denim jackets, and tailored trousers from SHK ENTERPRISES. Fashion Today. Confidence Forever.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e1424",
+  themeColor: "#111111",
   width: "device-width",
   initialScale: 1,
 };
@@ -41,7 +40,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -50,7 +49,6 @@ export default function RootLayout({
           <CartProvider>
             <SvgSprite />
             <WishlistDrawer />
-            <AuthModal />
             {children}
           </CartProvider>
         </AuthProvider>

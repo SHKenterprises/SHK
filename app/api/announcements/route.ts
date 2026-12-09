@@ -9,10 +9,10 @@ const DATA_FILE = path.join(process.cwd(), "data", "announcements.json");
 
 const DEFAULT_ANNOUNCEMENT = {
   enabled: true,
-  badgeText: "Dispatch Center Live",
-  marqueeText: "Pan-India Logistics & Wholesale Supply for Verified Garages",
+  badgeText: "Free Shipping on orders above ₹999",
+  marqueeText: "Easy Returns",
   phone: "+91 98765 43210",
-  email: "sales@shkauto.in",
+  email: "care@shkenterprises.in",
 };
 
 function readAnnouncements() {

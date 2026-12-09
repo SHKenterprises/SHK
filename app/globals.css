@@ -2,27 +2,32 @@
        CSS VARIABLES & THEME SYSTEM
        ========================================================== */
     :root {
-      --primary: #f95716;
-      --primary-dark: #d8430b;
-      --primary-light: #ff753e;
-      --primary-glow: rgba(249, 87, 22, 0.32);
+      --primary: #E8C99F;
+      --primary-dark: #d4b180;
+      --primary-light: #f2dcc0;
+      --primary-glow: rgba(232, 201, 159, 0.32);
       
-      --dark-base: #090c13;
-      --dark-surface: #0e131d;
-      --dark-card: #131926;
-      --dark-border: rgba(255, 255, 255, 0.08);
+      --luxury-black: #111111;
+      --warm-cream: #F7F4EF;
+      --champagne: #E8C99F;
+      --pure-white: #FFFFFF;
 
-      --light-bg: #f8fafc;
-      --light-surface: #ffffff;
-      --light-card: #ffffff;
-      --light-border: #e2e8f0;
+      --dark-base: #111111;
+      --dark-surface: #181818;
+      --dark-card: #1d1d1d;
+      --dark-border: rgba(255, 255, 255, 0.1);
+
+      --light-bg: #F7F4EF;
+      --light-surface: #FFFFFF;
+      --light-card: #FFFFFF;
+      --light-border: rgba(17, 17, 17, 0.1);
       
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --text-light: #94a3b8;
-      --text-inverse: #f8fafc;
+      --text-main: #111111;
+      --text-muted: #5c5852;
+      --text-light: #9e978e;
+      --text-inverse: #FFFFFF;
 
-      --accent-gold: #f59e0b;
+      --accent-gold: #E8C99F;
       --accent-green: #10b981;
 
       --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -137,7 +142,7 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: #090c13;
+      background-color: #FFFFFF;
       color: var(--text-main);
       line-height: 1.6;
       overflow-x: hidden;
@@ -2158,16 +2163,16 @@
         width: min(340px, 86vw);
         height: 100vh;
         height: 100dvh;
-        background: #0e131d;
+        background: #111111;
         flex-direction: column;
         align-items: stretch;
-        padding: 85px 22px 36px 22px;
-        border-left: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
+        padding: 20px 22px 36px 22px;
+        border-left: 1px solid rgba(232, 201, 159, 0.22);
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.72);
         gap: 8px;
         transform: translateX(110%);
         transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        z-index: 110;
+        z-index: 250;
         overflow-y: auto;
       }
       .nav-links.active {
@@ -2180,7 +2185,7 @@
       .nav-links a {
         font-size: 1rem;
         font-weight: 700;
-        color: #cbd5e1;
+        color: #F7F4EF;
         width: 100%;
         padding: 10px 14px;
         border-radius: 8px;
@@ -2190,8 +2195,8 @@
       }
       .nav-links a:hover,
       .nav-links a.active {
-        background: rgba(249, 87, 22, 0.12);
-        color: var(--primary);
+        background: rgba(232, 201, 159, 0.14);
+        color: #E8C99F;
       }
       .nav-links a::after {
         display: none !important;
@@ -3107,9 +3112,9 @@
   flex-shrink: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: #090c13;
+  background: #F7F4EF;
   display: block;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(17, 17, 17, 0.08);
 }
 .cart-item-thumb img {
   width: 100%;
@@ -3125,7 +3130,7 @@
 .cart-item-title {
   font-size: 1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #111111;
   text-decoration: none;
   display: block;
   margin-bottom: 6px;
@@ -3134,7 +3139,7 @@
   transition: color 0.2s ease;
 }
 .cart-item-title:hover {
-  color: var(--primary);
+  color: #5c5852;
 }
 @media (max-width: 992px) {
   .cart-grid-layout {
@@ -4737,7 +4742,7 @@
 
 @media (max-width: 768px) {
   .header {
-    background: #090c13 !important;
+    background: #111111 !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
   .header .container {
@@ -4922,5 +4927,1616 @@
   .mobile-toggle svg {
     width: 16px !important;
     height: 16px !important;
+  }
+}
+
+
+/* ==========================================================
+   LUXURY CLOTHING E-COMMERCE THEME SYSTEM
+   Colors: Luxury Black #111111 | Warm Cream #F7F4EF
+           Champagne #E8C99F    | Pure White #FFFFFF
+   ========================================================== */
+
+.fashion-top-bar {
+  background: #111111 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 8px 0 !important;
+  font-size: 0.78rem !important;
+}
+.fashion-top-bar.home-overlay {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  z-index: 102;
+}
+
+.fashion-header {
+  background: #111111 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: top 0.28s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.fashion-header.home-overlay {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent !important;
+  border-bottom: 1px solid transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  z-index: 101;
+}
+.fashion-header.home-overlay.scrolled {
+  top: 0 !important;
+  background: rgba(17, 17, 17, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-bottom: 1px solid rgba(232, 201, 159, 0.18) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+.fashion-header.scrolled {
+  background: rgba(17, 17, 17, 0.96) !important;
+  border-bottom: 1px solid rgba(232, 201, 159, 0.18) !important;
+}
+@media (max-width: 768px) {
+  .fashion-header.home-overlay:not(.scrolled) {
+    background: transparent !important;
+    border-bottom: 1px solid transparent !important;
+    top: 0 !important;
+  }
+  .fashion-header.home-overlay.scrolled {
+    background: #111111 !important;
+    top: 0 !important;
+  }
+}
+
+.fashion-nav-dropdown-wrap {
+  position: relative;
+}
+.fashion-nav-trigger {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 6px 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.fashion-nav-trigger:hover,
+.fashion-nav-trigger.active {
+  color: #E8C99F;
+}
+.fashion-nav-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -12px;
+  min-width: 228px;
+  background: #111111;
+  border: 1px solid rgba(232, 201, 159, 0.24);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fashion-nav-dropdown a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px !important;
+  border-radius: 9px;
+  font-size: 0.86rem !important;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86) !important;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.fashion-nav-dropdown a::after {
+  display: none !important;
+}
+.fashion-nav-dropdown a:hover {
+  background: rgba(232, 201, 159, 0.12);
+  color: #E8C99F !important;
+}
+.fashion-nav-dropdown-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 5px 8px;
+}
+.fashion-nav-dropdown-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #E8C99F;
+  color: #111111;
+}
+.fashion-header .nav-links a {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.fashion-header .nav-links a::after {
+  background: #E8C99F;
+}
+.fashion-header .nav-links a:hover,
+.fashion-header .nav-links a.active {
+  color: #E8C99F;
+}
+
+.fashion-logo-stack {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.fashion-logo-main {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+.fashion-logo-sub {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #E8C99F;
+  margin-top: 2px;
+}
+
+.header-icon-minimal {
+  position: relative;
+  background: transparent;
+  border: none;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #FFFFFF;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.header-icon-minimal:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+.fashion-icon-badge {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #E8C99F;
+  color: #111111;
+  font-size: 0.66rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #111111;
+}
+
+/* ==========================================================
+   HERO SECTION (LUXURY BLACK #111111)
+   ========================================================== */
+.fashion-hero {
+  position: relative;
+  background: #111111;
+  color: #FFFFFF;
+  min-height: clamp(600px, 84vh, 760px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(104px, 12vh, 132px) 0 56px;
+}
+.fashion-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-position: right center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+.fashion-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #111111 0%,
+    rgba(17, 17, 17, 0.94) 36%,
+    rgba(17, 17, 17, 0.62) 60%,
+    rgba(17, 17, 17, 0.18) 100%
+  );
+  z-index: 2;
+}
+.fashion-hero-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+.fashion-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 32px;
+}
+.fashion-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 16px;
+}
+.fashion-hero-kicker-line {
+  width: 56px;
+  height: 1px;
+  background: rgba(232, 201, 159, 0.65);
+  display: inline-block;
+}
+.fashion-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+}
+.fashion-hero-title-accent {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: #E8C99F;
+  font-size: clamp(3.1rem, 5.8vw, 4.9rem);
+  letter-spacing: -0.01em;
+}
+.fashion-hero-subhead {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+.fashion-hero-desc {
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 440px;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+.fashion-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.btn-champagne {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #E8C99F;
+  color: #111111;
+  border: 1px solid #E8C99F;
+  border-radius: 999px;
+  padding: 13px 28px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+  box-shadow: 0 8px 24px rgba(232, 201, 159, 0.22);
+}
+.btn-champagne:hover {
+  background: #f1d9b7;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(232, 201, 159, 0.34);
+}
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 13px 24px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.24s ease, border-color 0.24s ease;
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #E8C99F;
+}
+.btn-luxury-black {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #111111;
+  color: #FFFFFF;
+  border: 1px solid #111111;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+.btn-luxury-black:hover {
+  background: #27272a;
+  transform: translateY(-2px);
+}
+.fashion-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.fashion-scroll-cue:hover {
+  color: #E8C99F;
+}
+.fashion-hero-script-wrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: 260px;
+  padding-right: 12px;
+}
+.fashion-hero-script {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.05;
+  text-align: center;
+  transform: rotate(-7deg);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+  user-select: none;
+}
+.fashion-hero-script span {
+  display: block;
+}
+
+/* ==========================================================
+   TRUST STRIP (PURE WHITE #FFFFFF)
+   ========================================================== */
+.fashion-trust-strip {
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  padding: 22px 0;
+}
+.fashion-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.fashion-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 14px;
+  border-right: 1px solid rgba(17, 17, 17, 0.09);
+}
+.fashion-trust-item:last-child {
+  border-right: none;
+}
+.fashion-trust-icon {
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.fashion-trust-item strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.25;
+}
+.fashion-trust-item span {
+  display: block;
+  font-size: 0.78rem;
+  color: #5c5852;
+}
+
+/* ==========================================================
+   SHARED SECTION HEADINGS
+   ========================================================== */
+.fashion-section-heading-center {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.fashion-kicker-lines {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.fashion-kicker-lines .line {
+  width: 34px;
+  height: 1px;
+  background: rgba(17, 17, 17, 0.35);
+}
+.fashion-kicker-lines .text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5c5852;
+}
+.fashion-kicker-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5c5852;
+  margin-bottom: 10px;
+}
+.fashion-kicker-inline .line {
+  width: 36px;
+  height: 1px;
+  background: rgba(17, 17, 17, 0.35);
+}
+.fashion-section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.fashion-section-sub {
+  font-size: 0.94rem;
+  color: #5c5852;
+  margin-top: 8px;
+}
+
+/* ==========================================================
+   SHOP BY CATEGORY / COLLECTIONS (WARM CREAM #F7F4EF)
+   ========================================================== */
+.fashion-collections-section {
+  background: #F7F4EF;
+  padding: clamp(50px, 6vw, 72px) 0;
+}
+.fashion-collections-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.fashion-collection-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.2;
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.fashion-collection-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(17, 17, 17, 0.12);
+  border-color: #E8C99F;
+}
+.fashion-collection-card.active {
+  border: 2px solid #111111;
+  box-shadow: 0 14px 28px rgba(17, 17, 17, 0.16);
+}
+.fashion-collection-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.fashion-collection-card:hover img {
+  transform: scale(1.06);
+}
+.fashion-collection-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0) 42%, rgba(17, 17, 17, 0.82) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 14px 16px;
+}
+.fashion-collection-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #FFFFFF;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================
+   NEW ARRIVALS ("FRESH STYLES. JUST IN!")
+   ========================================================== */
+.fashion-new-arrivals-section {
+  background: #F7F4EF;
+  padding: 20px 0 clamp(56px, 6vw, 76px);
+}
+.fashion-new-arrivals-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.fashion-new-arrivals-intro h2 {
+  font-size: clamp(1.9rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  color: #111111;
+  line-height: 1.12;
+  margin-bottom: 14px;
+}
+.fashion-new-arrivals-intro p {
+  font-size: 0.92rem;
+  color: #5c5852;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+.fashion-products-4grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.fashion-product-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+.fashion-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(17, 17, 17, 0.09);
+  border-color: rgba(17, 17, 17, 0.18);
+}
+.fashion-product-img-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #F7F4EF;
+  overflow: hidden;
+}
+.fashion-product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.fashion-product-card:hover .fashion-product-img-wrap img {
+  transform: scale(1.04);
+}
+.fashion-wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #111111;
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.fashion-wishlist-btn:hover {
+  transform: scale(1.08);
+}
+.fashion-wishlist-btn.saved {
+  background: #111111;
+  color: #E8C99F;
+  border-color: #111111;
+}
+.fashion-product-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.fashion-product-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.3;
+}
+.fashion-product-price-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fashion-price-now {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #111111;
+}
+.fashion-price-old {
+  font-size: 0.82rem;
+  color: #8c857d;
+  text-decoration: line-through;
+}
+.fashion-discount-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #E8C99F;
+  color: #111111;
+  letter-spacing: 0.02em;
+}
+.fashion-quick-add-btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  background: #FFFFFF;
+  color: #111111;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.fashion-quick-add-btn:hover,
+.fashion-quick-add-btn.added {
+  background: #111111;
+  color: #E8C99F;
+  border-color: #111111;
+}
+
+/* ==========================================================
+   FULL FILTERABLE COLLECTION CATALOG (PURE WHITE #FFFFFF)
+   ========================================================== */
+.fashion-catalog-section {
+  background: #FFFFFF;
+  padding: clamp(54px, 6vw, 76px) 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.06);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+}
+.fashion-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.fashion-pill-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fashion-pill-tab {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  background: #FFFFFF;
+  color: #111111;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.fashion-pill-tab:hover {
+  border-color: #111111;
+}
+.fashion-pill-tab.active {
+  background: #111111;
+  color: #E8C99F;
+  border-color: #111111;
+}
+
+/* ==========================================================
+   LIMITED TIME OFFER BANNER (#111111)
+   ========================================================== */
+.fashion-promo-section {
+  background: #F7F4EF;
+  padding: clamp(32px, 4vw, 48px) 0;
+}
+.fashion-promo-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #111111;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  padding: clamp(30px, 4.5vw, 52px);
+  box-shadow: 0 22px 46px rgba(17, 17, 17, 0.16);
+}
+.fashion-promo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: right center;
+  z-index: 1;
+}
+.fashion-promo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #111111 0%, rgba(17, 17, 17, 0.94) 44%, rgba(17, 17, 17, 0.25) 100%);
+  z-index: 2;
+}
+.fashion-promo-content {
+  position: relative;
+  z-index: 3;
+  max-width: 560px;
+}
+.fashion-promo-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 10px;
+}
+.fashion-promo-kicker .line {
+  width: 48px;
+  height: 1px;
+  background: rgba(232, 201, 159, 0.6);
+}
+.fashion-promo-title {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.fashion-promo-title span {
+  color: #E8C99F;
+}
+.fashion-promo-sub {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 22px;
+}
+
+/* ==========================================================
+   ABOUT & BESTSELLERS SPLIT SECTION (WARM CREAM #F7F4EF)
+   ========================================================== */
+.fashion-about-bestsellers-section {
+  background: #F7F4EF;
+  padding: clamp(32px, 4vw, 56px) 0;
+}
+.fashion-split-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: stretch;
+}
+.fashion-about-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 20px;
+  padding: 22px;
+}
+.fashion-about-img-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  background: #111111;
+}
+.fashion-about-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fashion-about-text h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  color: #111111;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.fashion-about-text p {
+  font-size: 0.9rem;
+  color: #5c5852;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.fashion-bestsellers-panel {
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fashion-bestsellers-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.fashion-bestsellers-header h3 {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 800;
+  color: #111111;
+}
+.fashion-bestsellers-header p {
+  font-size: 0.84rem;
+  color: #5c5852;
+  margin-top: 2px;
+}
+.fashion-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  background: #FFFFFF;
+  color: #111111;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.fashion-view-all-btn:hover {
+  background: #111111;
+  color: #E8C99F;
+}
+.fashion-bestsellers-3grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.fashion-mini-pick {
+  background: #F7F4EF;
+  border: 1px solid rgba(17, 17, 17, 0.07);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  text-align: center;
+  padding-bottom: 10px;
+}
+.fashion-mini-pick:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(17, 17, 17, 0.1);
+}
+.fashion-mini-pick img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.fashion-mini-pick span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111111;
+  padding: 8px 6px 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fashion-mini-pick strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #5c5852;
+}
+
+/* ==========================================================
+   CLIENT TESTIMONIALS WITH SLIDER (WARM CREAM + PURE WHITE)
+   ========================================================== */
+.fashion-reviews-section {
+  background: #F7F4EF !important;
+  padding: clamp(48px, 6vw, 68px) 0 !important;
+}
+.fashion-slider-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fashion-slider-arrow {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  color: #111111;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08);
+  transition: all 0.2s ease;
+  z-index: 4;
+}
+.fashion-slider-arrow:hover {
+  background: #111111;
+  color: #E8C99F;
+  border-color: #111111;
+}
+.fashion-review-card {
+  flex: 0 0 460px !important;
+  width: 460px !important;
+  min-height: 205px;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(17, 17, 17, 0.08) !important;
+  border-radius: 20px !important;
+  padding: 28px 30px !important;
+  box-shadow: 0 8px 26px rgba(17, 17, 17, 0.06) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fashion-review-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.fashion-reviewer-avatar {
+  width: 62px !important;
+  height: 62px !important;
+  min-width: 62px !important;
+  font-size: 1.05rem !important;
+  border: 2px solid #E8C99F;
+}
+.fashion-review-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+.fashion-review-quote {
+  font-size: 0.98rem !important;
+  color: #111111 !important;
+  line-height: 1.6 !important;
+}
+.fashion-review-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid rgba(17, 17, 17, 0.07);
+}
+.fashion-reviewer-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #111111;
+  display: block;
+}
+.fashion-reviewer-meta {
+  font-size: 0.76rem;
+  color: #5c5852;
+  display: block;
+}
+.fashion-stars {
+  color: #d4a14c !important;
+}
+.fashion-stars .icon {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* ==========================================================
+   NEWSLETTER BAR (#111111)
+   ========================================================== */
+.fashion-newsletter-section {
+  background: #F7F4EF;
+  padding: 12px 0 clamp(44px, 5vw, 60px);
+}
+.fashion-newsletter-card {
+  background: #111111;
+  border-radius: 18px;
+  padding: clamp(22px, 3vw, 32px) clamp(24px, 4vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  color: #FFFFFF;
+}
+.fashion-newsletter-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.fashion-newsletter-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(232, 201, 159, 0.12);
+  border: 1px solid rgba(232, 201, 159, 0.3);
+  color: #E8C99F;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.fashion-newsletter-left h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 3px;
+}
+.fashion-newsletter-left p {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+.fashion-newsletter-form {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 4px;
+  flex: 1 1 340px;
+  max-width: 480px;
+  width: 100%;
+  min-width: 0;
+}
+.fashion-newsletter-form input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: #111111;
+  min-width: 0;
+  width: 100%;
+}
+.fashion-newsletter-form button {
+  background: #E8C99F;
+  color: #111111;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+.fashion-newsletter-form button:hover {
+  background: #f1d9b7;
+}
+
+/* ==========================================================
+   FASHION FOOTER (#111111)
+   ========================================================== */
+.fashion-footer {
+  background: #111111 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.fashion-footer-grid {
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr !important;
+  gap: 32px !important;
+}
+.fashion-footer .footer-title {
+  color: #FFFFFF !important;
+  font-size: 0.96rem !important;
+}
+.fashion-footer .footer-links a {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.88rem;
+}
+.fashion-footer .footer-links a:hover {
+  color: #E8C99F;
+}
+.fashion-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  transition: all 0.2s ease;
+}
+.fashion-social-btn:hover {
+  background: #E8C99F;
+  color: #111111;
+  border-color: #E8C99F;
+}
+.fashion-pay-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  min-height: 28px;
+}
+
+/* ==========================================================
+   RESPONSIVE BREAKPOINTS FOR CLOTHING LANDING PAGE
+   ========================================================== */
+@media (max-width: 1180px) {
+  .fashion-collections-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .fashion-new-arrivals-layout {
+    grid-template-columns: 1fr;
+  }
+  .fashion-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .fashion-footer-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .fashion-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fashion-trust-item {
+    border-right: none;
+    justify-content: flex-start;
+  }
+  .fashion-products-4grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fashion-about-card {
+    grid-template-columns: 1fr;
+  }
+  .fashion-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .fashion-hero-script-wrap {
+    display: none;
+  }
+  .fashion-hero-overlay {
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0.85) 0%, rgba(17, 17, 17, 0.94) 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .fashion-collections-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .fashion-bestsellers-3grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .fashion-review-card {
+    flex: 0 0 330px !important;
+    width: 330px !important;
+    min-height: 185px;
+    padding: 22px !important;
+  }
+  .fashion-slider-arrow {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+  .fashion-footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .fashion-newsletter-card {
+    padding: 22px 18px;
+    gap: 16px;
+    overflow: hidden;
+  }
+  .fashion-newsletter-left {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .fashion-newsletter-left h3 {
+    font-size: 1.18rem;
+  }
+  .fashion-newsletter-form {
+    flex: 1 1 100%;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    background: transparent;
+    padding: 0;
+  }
+  .fashion-newsletter-form input {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 12px 14px;
+    width: 100%;
+  }
+  .fashion-newsletter-form button {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 10px;
+  }
+  .fashion-about-card,
+  .fashion-bestsellers-panel {
+    padding: 18px;
+  }
+  .fashion-promo-card {
+    padding: 28px 22px;
+  }
+}
+
+/* ==========================================================
+   MOBILE DROPDOWN + INNER PAGES LUXURY SYSTEM
+   ========================================================== */
+@media (max-width: 960px) {
+  .fashion-nav-dropdown-wrap {
+    width: 100%;
+  }
+  .fashion-nav-trigger {
+    width: 100%;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+  .fashion-nav-dropdown {
+    position: static;
+    width: 100%;
+    margin-top: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(232, 201, 159, 0.16);
+    box-shadow: none;
+  }
+}
+
+.fashion-page-hero {
+  background: #FFFFFF;
+  color: #111111;
+  padding: clamp(36px, 4.5vw, 54px) 0 clamp(28px, 3.5vw, 40px);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+}
+.fashion-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #5c5852;
+  margin-bottom: 12px;
+}
+.fashion-breadcrumb a {
+  color: #5c5852;
+}
+.fashion-breadcrumb a:hover {
+  color: #111111;
+}
+.fashion-breadcrumb .current {
+  color: #111111;
+  font-weight: 700;
+}
+.fashion-page-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 800;
+  color: #111111;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.fashion-page-title span {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  color: #111111;
+  text-decoration: underline;
+  text-decoration-color: #E8C99F;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.fashion-page-subtitle {
+  color: #5c5852;
+  font-size: 0.98rem;
+  max-width: 620px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.fashion-page-hero .fashion-hero-kicker {
+  color: #5c5852;
+}
+.fashion-page-hero .fashion-hero-kicker-line {
+  background: rgba(17, 17, 17, 0.25);
+}
+
+/* ==========================================================
+   MOBILE DRAWER HEADER & CLOSE BUTTON + RESPONSIVE REFINEMENTS
+   ========================================================== */
+.mobile-drawer-header {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .mobile-drawer-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(232, 201, 159, 0.18);
+  }
+  .mobile-drawer-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(232, 201, 159, 0.14);
+    border: 1px solid rgba(232, 201, 159, 0.35);
+    color: #E8C99F;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .mobile-drawer-close:hover {
+    background: #E8C99F;
+    color: #111111;
+  }
+  .fashion-nav-trigger {
+    padding: 10px 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #F7F4EF;
+    border-radius: 8px;
+  }
+  .fashion-nav-trigger:hover,
+  .fashion-nav-trigger.active {
+    background: rgba(232, 201, 159, 0.14);
+    color: #E8C99F;
+  }
+  .fashion-nav-dropdown {
+    padding: 6px;
+  }
+  .fashion-nav-dropdown a {
+    font-size: 0.9rem !important;
+    padding: 8px 12px !important;
+  }
+}
+
+/* Position Style Beyond Limits cleanly beside model on desktop & mobile */
+.fashion-hero-bg {
+  background-position: 70% center;
+}
+.fashion-hero-script-wrap {
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 320px;
+  padding-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+  .fashion-hero {
+    min-height: 580px;
+    padding: 112px 0 44px;
+  }
+  .fashion-hero-bg {
+    background-position: 75% top;
+  }
+  .fashion-hero-script-wrap {
+    display: flex !important;
+    min-height: auto;
+    justify-content: flex-start;
+    padding-top: 8px;
+  }
+  .fashion-hero-script {
+    font-size: 1.85rem;
+    transform: rotate(-4deg);
+  }
+}
+
+@media (max-width: 540px) {
+  .fashion-products-4grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .fashion-product-body {
+    padding: 11px 12px 12px;
+  }
+  .fashion-product-title {
+    font-size: 0.84rem;
+  }
+  .fashion-price-now {
+    font-size: 0.88rem;
+  }
+  .fashion-quick-add-btn {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+  .fashion-trust-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .fashion-trust-item {
+    padding: 4px 6px;
+    gap: 10px;
+  }
+  .fashion-trust-item strong {
+    font-size: 0.84rem;
+  }
+  .fashion-trust-item span {
+    font-size: 0.72rem;
+  }
+}
+
+/* ==========================================================
+   HERO IMAGE FULL-TOP CLEAR FRAMING & ALL-MOBILE RESPONSIVE
+   ========================================================== */
+.fashion-hero {
+  position: relative;
+  background: #111111 !important;
+  min-height: clamp(640px, 88vh, 800px) !important;
+  padding: clamp(96px, 11vh, 124px) 0 48px !important;
+}
+.fashion-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #111111;
+}
+.fashion-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right top;
+  display: block;
+}
+@media (max-aspect-ratio: 16/9) and (min-width: 901px) {
+  .fashion-hero-img {
+    object-fit: cover;
+    object-position: 75% top;
+  }
+}
+.fashion-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #111111 0%,
+    #111111 28%,
+    rgba(17, 17, 17, 0.88) 44%,
+    rgba(17, 17, 17, 0.28) 66%,
+    rgba(17, 17, 17, 0.08) 100%
+  ) !important;
+  z-index: 2;
+}
+.fashion-hero-script-mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .fashion-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: auto !important;
+    padding: 0 0 36px !important;
+  }
+  .fashion-hero-media {
+    position: relative;
+    width: 100%;
+    height: clamp(300px, 52vw, 430px);
+    flex-shrink: 0;
+  }
+  .fashion-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% top;
+  }
+  .fashion-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 17, 17, 0.45) 0%,
+      rgba(17, 17, 17, 0.05) 35%,
+      rgba(17, 17, 17, 0.55) 78%,
+      #111111 100%
+    ) !important;
+  }
+  .fashion-hero-script-mobile {
+    display: block;
+    position: absolute;
+    left: 18px;
+    bottom: 20px;
+    z-index: 3;
+  }
+  .fashion-hero-script-mobile .fashion-hero-script {
+    font-size: clamp(1.45rem, 4.5vw, 1.9rem);
+    transform: rotate(-5deg);
+    text-align: left;
+  }
+  .fashion-hero-script-wrap {
+    display: none !important;
+  }
+  .fashion-hero-container {
+    margin-top: -12px;
+  }
+  .fashion-hero-copy {
+    text-align: left;
+  }
+  .fashion-hero-title {
+    font-size: clamp(2.2rem, 8.5vw, 3rem) !important;
+  }
+  .fashion-hero-title-accent {
+    font-size: clamp(2.45rem, 9.5vw, 3.3rem) !important;
+  }
+  .fashion-hero-actions {
+    margin-bottom: 20px !important;
+  }
+  .fashion-scroll-cue {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .fashion-hero-media {
+    height: 270px;
+  }
+  .fashion-hero-img {
+    object-position: 76% top;
+  }
+  .fashion-products-4grid {
+    gap: 10px;
+  }
+  .fashion-product-body {
+    padding: 10px;
+  }
+  .fashion-bestsellers-3grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

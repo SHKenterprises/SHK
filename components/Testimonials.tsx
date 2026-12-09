@@ -17,95 +17,72 @@ interface Review {
 const REVIEWS: Review[] = [
   {
     stars: 5,
-    badge: "Nexcolle™ 4Ah Batteries",
+    badge: "SHK Graphic T-Shirt",
     quote:
-      "We install around 50 to 60 motorcycle batteries every month. Ever since switching to Nexcolle Maintenance-Free VRLA batteries from S.H.K ENTERPRISES, customer complaints dropped to virtually zero. Instant cranking, zero leakage, and perfect fitment.",
-    initials: "MK",
-    avatarBg: "linear-gradient(135deg, #1e293b, #0f172a)",
-    name: "Mahesh Kumar",
-    role: "Lead Mechanic, Sri Sai Two-Wheeler Workshop",
-    location: "Coimbatore, Tamil Nadu",
+      "Amazing quality and super stylish! The 240 GSM fabric feels substantial and holds its shape after multiple washes. SHK never disappoints.",
+    initials: "RM",
+    avatarBg: "linear-gradient(135deg, #27272a, #111111)",
+    name: "Rohan Mehta",
+    role: "Verified Buyer",
+    location: "Mumbai, Maharashtra",
   },
   {
     stars: 5,
-    badge: "Nexcolle™ AGM Batteries",
+    badge: "Women's Pure White Tee",
     quote:
-      "Nexcolle batteries have been a game-changer for our retail shop. Customers never come back with complaints. The cranking power is solid even in cold weather, and replacement claims are practically unheard of.",
-    initials: "RP",
-    avatarBg: "linear-gradient(135deg, #ea580c, #c2410c)",
-    name: "Rajesh Patel",
-    role: "Proprietor, Patel Auto Spares & Electricals",
-    location: "Ahmedabad, Gujarat",
-  },
-  {
-    stars: 5,
-    badge: "Wholesale Dispatches",
-    quote:
-      "Dispatches are always punctual. When a customer's bike is disassembled in the bay, you cannot wait a week for parts. S.H.K ENTERPRISES delivers within 24 to 48 hours with correct OEM tolerances every single time.",
-    initials: "AS",
-    avatarBg: "linear-gradient(135deg, #334155, #1e293b)",
-    name: "Amritpal Singh",
-    role: "Owner & Head Tech, Apex Moto Care",
-    location: "Ludhiana, Punjab",
-  },
-  {
-    stars: 5,
-    badge: "Nexcolle™ Heavy-Duty 9Ah",
-    quote:
-      "We service Royal Enfield Classic 350 and sports bikes daily. Nexcolle 9Ah and 14Ah batteries deliver high cold-cranking torque effortlessly even after standing in freezing winter for weeks. Best battery for heavy singles and twins.",
-    initials: "VS",
-    avatarBg: "linear-gradient(135deg, #d97706, #92400e)",
-    name: "Vikram Shinde",
-    role: "Chief Technician, Precision Moto Works",
+      "Best fashion brand in my wardrobe right now. Crisp stitching, luxury champagne packaging, and an effortless oversized drape. Highly recommended!",
+    initials: "SP",
+    avatarBg: "linear-gradient(135deg, #b8915c, #8a693d)",
+    name: "Sneha Patil",
+    role: "Verified Buyer",
     location: "Pune, Maharashtra",
   },
   {
     stars: 5,
-    badge: "Commercial Fleet Support",
+    badge: "Essential Hoodie",
     quote:
-      "Managing 120 delivery bikes in stop-and-go Chennai heat used to drain batteries every 10 months. Switching the fleet to Nexcolle AGM cut our downtime and emergency replacement costs by 40%.",
-    initials: "KR",
-    avatarBg: "linear-gradient(135deg, #4338ca, #312e81)",
-    name: "K. V. Ramanathan",
-    role: "Fleet Maintenance Supervisor, SwiftLog",
-    location: "Chennai, Tamil Nadu",
+      "Trendy designs and great service. The Essential Black Hoodie is insanely soft inside with zero lint. Fast pan-India delivery too.",
+    initials: "AS",
+    avatarBg: "linear-gradient(135deg, #3f3f46, #18181b)",
+    name: "Aman Sharma",
+    role: "Verified Buyer",
+    location: "New Delhi",
   },
   {
     stars: 5,
-    badge: "Nexcolle™ Sports 7Ah",
+    badge: "Denim Jacket",
     quote:
-      "We install Nexcolle 7Ah batteries on Apache RTR, Pulsar 220, and KTMs. The sustained voltage under heavy LED lighting and ABS load is rock solid. Never had a single dead cell comeback.",
-    initials: "GD",
-    avatarBg: "linear-gradient(135deg, #475569, #1e293b)",
-    name: "Gurpreet Dhillon",
-    role: "Head Technician, Doaba Moto Care",
-    location: "Jalandhar, Punjab",
+      "The 13.5 oz denim jacket fits like a bespoke piece. Heavy brushed brass buttons and reinforced seams feel genuinely high-end.",
+    initials: "KM",
+    avatarBg: "linear-gradient(135deg, #1f2937, #111111)",
+    name: "Kabir Malhotra",
+    role: "Verified Buyer",
+    location: "Bengaluru, Karnataka",
   },
   {
     stars: 5,
-    badge: "Nexcolle™ VRLA Sealed",
+    badge: "Classic Oversized Tee",
     quote:
-      "The leak-proof sealed AGM construction handles bad potholes and heavy road vibrations across Hyderabad without terminal corrosion or acid spilling. Cleanest battery install in the market.",
-    initials: "MA",
-    avatarBg: "linear-gradient(135deg, #0f766e, #115e59)",
-    name: "Mohammad Arif",
-    role: "Proprietor, Deccan Auto Electricals",
-    location: "Hyderabad, Telangana",
+      "Fabric weight and drape are unreal for the price. Ordered two champagne collared tees and the essential hoodie — every piece is a 10/10.",
+    initials: "AK",
+    avatarBg: "linear-gradient(135deg, #786348, #4d3f2c)",
+    name: "Ananya Kapoor",
+    role: "Verified Buyer",
+    location: "Chandigarh",
   },
   {
     stars: 5,
-    badge: "Nexcolle™ High CCA",
+    badge: "Tailored Cargo Trousers",
     quote:
-      "Nexcolle's high cold-cranking amps start heavy 150cc–220cc commuter bikes on the first thumb press even during freezing Jaipur winter mornings. Local garages swear by them.",
-    initials: "SV",
-    avatarBg: "linear-gradient(135deg, #b45309, #78350f)",
-    name: "Sunil Verma",
-    role: "Proprietor, Verma Auto Electricals",
+      "Super comfortable stretch twill with clean streetwear proportions. Easy 7-day size exchange gave me complete confidence ordering online.",
+    initials: "VR",
+    avatarBg: "linear-gradient(135deg, #292524, #111111)",
+    name: "Vikram Rathore",
+    role: "Verified Buyer",
     location: "Jaipur, Rajasthan",
   },
 ];
 
-// Duplicated list creates a seamless, infinite loop
 const DUPLICATED_REVIEWS = [...REVIEWS, ...REVIEWS];
 
 export function Testimonials() {
@@ -116,13 +93,13 @@ export function Testimonials() {
   const scrollPosRef = useRef<number>(0);
   const isInteractingRef = useRef<boolean>(false);
 
-  // Smooth subpixel auto-scroll loop
+  // Smooth automatic infinite horizontal slider
   useEffect(() => {
     const container = scrollRef.current;
     if (!container) return;
 
     scrollPosRef.current = container.scrollLeft;
-    const speed = 0.045; // ~45px per second, calm and readable
+    const speed = 0.048;
 
     const step = (time: number) => {
       if (!lastTimeRef.current) lastTimeRef.current = time;
@@ -140,7 +117,6 @@ export function Testimonials() {
           container.scrollLeft = scrollPosRef.current;
         }
       } else if (container) {
-        // Keep accumulator in sync during manual drag / scroll
         scrollPosRef.current = container.scrollLeft;
       }
 
@@ -154,7 +130,6 @@ export function Testimonials() {
     };
   }, [isPaused]);
 
-  // Keep internal position in sync if user manually scrolls
   const handleScroll = useCallback(() => {
     if (scrollRef.current) {
       const container = scrollRef.current;
@@ -171,17 +146,17 @@ export function Testimonials() {
   }, []);
 
   return (
-    <section className="section reviews-section" id="reviews">
+    <section className="section reviews-section fashion-reviews-section" id="reviews">
       <div className="container">
-        <div className="section-header">
-          <span className="pill-tag">Workshop Verified</span>
-          <h2 className="section-title">Trusted By Mechanics Across India</h2>
-          <p className="section-desc">
-            Real feedback from mechanics, fleet operators, and automotive retail stores across 8+ states.
-          </p>
+        <div className="fashion-section-heading-center">
+          <div className="fashion-kicker-lines">
+            <span className="line" />
+            <span className="text">OUR CUSTOMERS LOVE US</span>
+            <span className="line" />
+          </div>
+          <h2 className="fashion-section-title">What Our Customers Say</h2>
         </div>
 
-        {/* Carousel aligned cleanly inside container boundaries */}
         <div className="reviews-carousel-container">
           <div
             ref={scrollRef}
@@ -198,39 +173,52 @@ export function Testimonials() {
             }}
             className="reviews-carousel-track"
             role="region"
-            aria-label="Mechanic testimonials carousel in a row"
+            aria-label="Customer testimonials automatic slider"
           >
             {DUPLICATED_REVIEWS.map((rev, idx) => (
-              <div key={idx} className="review-card">
-                <div>
-                  <div className="review-card-top">
-                    <div className="stars-row">
-                      {Array.from({ length: rev.stars }).map((_, sidx) => (
-                        <Icon key={sidx} name="star" />
-                      ))}
-                    </div>
-                    <span className="review-badge">{rev.badge}</span>
-                  </div>
-                  <p className="review-quote">&ldquo;{rev.quote}&rdquo;</p>
-                </div>
-
-                <div className="reviewer-meta">
+              <div key={idx} className="review-card fashion-review-card">
+                <div className="fashion-review-row">
                   <div
-                    className="reviewer-avatar"
+                    className="reviewer-avatar fashion-reviewer-avatar"
                     style={{ background: rev.avatarBg }}
                   >
                     {rev.initials}
                   </div>
-                  <div className="reviewer-info">
-                    <strong>{rev.name}</strong>
-                    <span className="role">{rev.role}</span>
-                    <span className="location">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg>
-                      {rev.location}
+                  <div className="fashion-review-body">
+                    <span
+                      style={{
+                        display: "inline-block",
+                        width: "fit-content",
+                        fontSize: "0.7rem",
+                        fontWeight: 700,
+                        letterSpacing: "0.04em",
+                        textTransform: "uppercase",
+                        padding: "3px 10px",
+                        borderRadius: "999px",
+                        background: "#F7F4EF",
+                        color: "#5c5852",
+                        border: "1px solid rgba(17,17,17,0.08)",
+                      }}
+                    >
+                      {rev.badge}
                     </span>
+                    <p className="review-quote fashion-review-quote">
+                      &ldquo;{rev.quote}&rdquo;
+                    </p>
+                  </div>
+                </div>
+
+                <div className="fashion-review-footer">
+                  <div>
+                    <strong className="fashion-reviewer-name">{rev.name}</strong>
+                    <span className="fashion-reviewer-meta">
+                      {rev.role} &bull; {rev.location}
+                    </span>
+                  </div>
+                  <div className="stars-row fashion-stars">
+                    {Array.from({ length: rev.stars }).map((_, sidx) => (
+                      <Icon key={sidx} name="star" />
+                    ))}
                   </div>
                 </div>
               </div>

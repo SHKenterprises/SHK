@@ -19,25 +19,25 @@ export interface Coupon {
 
 const DEFAULT_COUPONS: Coupon[] = [
   {
-    code: "BULK10",
-    type: "percent",
-    value: 10,
-    minSpend: 5000,
-    description: "10% Wholesale volume rebate for orders over ₹5,000",
-  },
-  {
     code: "SHKFIRST",
     type: "percent",
     value: 10,
-    minSpend: 1000,
-    description: "10% Welcome credit for verified workshop on first order over ₹1,000",
+    minSpend: 999,
+    description: "10% welcome savings on your first SHK clothing order over ₹999",
   },
   {
-    code: "GARAGE20",
+    code: "STYLE15",
+    type: "percent",
+    value: 15,
+    minSpend: 2499,
+    description: "15% off curated streetwear & hoodies over ₹2,499",
+  },
+  {
+    code: "LUXE20",
     type: "percent",
     value: 20,
-    minSpend: 15000,
-    description: "20% High-tier bulk discount for verified garages over ₹15,000",
+    minSpend: 4999,
+    description: "20% off full wardrobe orders over ₹4,999",
   },
 ];
 

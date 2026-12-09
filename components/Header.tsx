@@ -1,106 +1,206 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
-import { useAuth } from "@/context/AuthContext";
 import { Icon } from "./SvgSprite";
 
 interface HeaderProps {
   onOpenQuote?: (productName?: string) => void;
+  onSearch?: (query: string) => void;
 }
 
-export function Header({ onOpenQuote }: HeaderProps) {
+export function Header({ onSearch }: HeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const isHome = pathname === "/";
 
   const { itemCount, wishlist } = useCart();
-  const { user, openAuthModal, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [openDropdown, setOpenDropdown] = useState<"shop" | "collections" | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
-
-      if (!isHome) return;
-      const scrollPos = window.scrollY + 120;
-      const sections = document.querySelectorAll<HTMLElement>("section[id], header[id]");
-
-      sections.forEach((section) => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute("id");
-        if (id && scrollPos >= top && scrollPos < top + height) {
-          setActiveSection(id);
-        }
-      });
+      setIsScrolled(window.scrollY > 30);
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isHome]);
+  }, []);
 
-  const closeMenu = () => setMenuOpen(false);
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const closeAll = () => {
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!searchTerm.trim()) return;
+    if (isHome && onSearch) {
+      onSearch(searchTerm.trim());
+    }
+    router.push(`/products?search=${encodeURIComponent(searchTerm.trim())}`);
+    setSearchOpen(false);
+  };
 
   return (
-    <header className={`header ${isScrolled ? "scrolled" : ""}`}>
+    <header className={`header fashion-header ${isHome ? "home-overlay" : ""} ${isScrolled ? "scrolled" : ""}`}>
       <div className="container">
-        <Link href="/" className="logo" aria-label="S.H.K ENTERPRISES Homepage">
-          <div className="logo-badge">S</div>
-          <div className="logo-text">
-            <div className="logo-title">
-              S.H.K<span> ENTERPRISES</span>
-            </div>
+        <Link href="/" className="logo fashion-logo" aria-label="SHK ENTERPRISES Homepage" onClick={closeAll}>
+          <div className="fashion-logo-stack">
+            <span className="fashion-logo-main">SHK</span>
+            <span className="fashion-logo-sub">ENTERPRISES</span>
           </div>
         </Link>
 
-        <nav>
-          {/* Mobile backdrop */}
+        <nav ref={navRef}>
           {menuOpen && (
-            <div
-              className="mobile-nav-backdrop"
-              onClick={closeMenu}
-            />
+            <div className="mobile-nav-backdrop" onClick={closeAll} />
           )}
 
           <ul className={`nav-links ${menuOpen ? "active" : ""}`} id="navLinks">
+            <li className="mobile-drawer-header">
+              <div className="fashion-logo-stack">
+                <span className="fashion-logo-main" style={{ fontSize: "1.35rem" }}>SHK</span>
+                <span className="fashion-logo-sub">ENTERPRISES</span>
+              </div>
+              <button
+                type="button"
+                onClick={closeAll}
+                className="mobile-drawer-close"
+                aria-label="Close navigation menu"
+              >
+                <Icon name="x" style={{ width: "20px", height: "20px" }} />
+              </button>
+            </li>
             <li>
               <Link
                 href="/"
-                className={isHome && activeSection === "home" ? "active" : ""}
-                onClick={closeMenu}
+                className={isHome ? "active" : ""}
+                onClick={closeAll}
               >
                 Home
               </Link>
             </li>
-            <li>
-              <Link
-                href="/products"
-                className={pathname.startsWith("/products") ? "active" : ""}
-                onClick={closeMenu}
+
+            {/* Shop Dropdown */}
+            <li className="fashion-nav-dropdown-wrap">
+              <button
+                type="button"
+                className={`fashion-nav-trigger ${pathname.startsWith("/products") || openDropdown === "shop" ? "active" : ""}`}
+                onClick={() => setOpenDropdown((prev) => (prev === "shop" ? null : "shop"))}
+                aria-expanded={openDropdown === "shop"}
               >
-                Products
-              </Link>
+                <span>Shop</span>
+                <Icon
+                  name="chevron-down"
+                  style={{
+                    width: "13px",
+                    height: "13px",
+                    transform: openDropdown === "shop" ? "rotate(180deg)" : "rotate(0deg)",
+                    transition: "transform 0.2s ease",
+                  }}
+                />
+              </button>
+
+              {openDropdown === "shop" && (
+                <div className="fashion-nav-dropdown">
+                  <Link href="/products" onClick={closeAll}>
+                    <span>All Clothing</span>
+                    <Icon name="arrow-right" style={{ width: "13px", height: "13px" }} />
+                  </Link>
+                  <Link href="/products?filter=new" onClick={closeAll}>
+                    <span>New Arrivals</span>
+                    <span className="fashion-nav-dropdown-badge">NEW</span>
+                  </Link>
+                  <Link href="/products?filter=bestsellers" onClick={closeAll}>
+                    <span>Bestsellers</span>
+                  </Link>
+                  <Link href="/products?filter=sale" onClick={closeAll}>
+                    <span>Up to 50% Off Sale</span>
+                    <span className="fashion-nav-dropdown-badge">SALE</span>
+                  </Link>
+                  <div className="fashion-nav-dropdown-divider" />
+                  <Link href="/products?category=mens" onClick={closeAll}>
+                    <span>Men&apos;s Wear</span>
+                  </Link>
+                  <Link href="/products?category=womens" onClick={closeAll}>
+                    <span>Women&apos;s Wear</span>
+                  </Link>
+                </div>
+              )}
             </li>
-            <li>
-              <Link
-                href="/brands"
-                className={pathname.startsWith("/brands") ? "active" : ""}
-                onClick={closeMenu}
+
+            {/* Collections Dropdown */}
+            <li className="fashion-nav-dropdown-wrap">
+              <button
+                type="button"
+                className={`fashion-nav-trigger ${pathname.startsWith("/collections") || openDropdown === "collections" ? "active" : ""}`}
+                onClick={() => setOpenDropdown((prev) => (prev === "collections" ? null : "collections"))}
+                aria-expanded={openDropdown === "collections"}
               >
-                Brands
-              </Link>
+                <span>Collections</span>
+                <Icon
+                  name="chevron-down"
+                  style={{
+                    width: "13px",
+                    height: "13px",
+                    transform: openDropdown === "collections" ? "rotate(180deg)" : "rotate(0deg)",
+                    transition: "transform 0.2s ease",
+                  }}
+                />
+              </button>
+
+              {openDropdown === "collections" && (
+                <div className="fashion-nav-dropdown">
+                  <Link href="/collections" onClick={closeAll}>
+                    <span>All Collections</span>
+                    <Icon name="arrow-right" style={{ width: "13px", height: "13px" }} />
+                  </Link>
+                  <div className="fashion-nav-dropdown-divider" />
+                  <Link href="/collections?category=mens" onClick={closeAll}>
+                    <span>Men&apos;s Wear</span>
+                  </Link>
+                  <Link href="/collections?category=womens" onClick={closeAll}>
+                    <span>Women&apos;s Wear</span>
+                  </Link>
+                  <Link href="/collections?category=tshirts" onClick={closeAll}>
+                    <span>T-Shirts</span>
+                  </Link>
+                  <Link href="/collections?category=hoodies" onClick={closeAll}>
+                    <span>Hoodies</span>
+                  </Link>
+                  <Link href="/collections?category=jackets" onClick={closeAll}>
+                    <span>Jackets</span>
+                  </Link>
+                  <Link href="/collections?category=trousers" onClick={closeAll}>
+                    <span>Trousers</span>
+                  </Link>
+                </div>
+              )}
             </li>
+
             <li>
               <Link
                 href="/about"
                 className={pathname === "/about" ? "active" : ""}
-                onClick={closeMenu}
+                onClick={closeAll}
               >
                 About Us
               </Link>
@@ -109,221 +209,55 @@ export function Header({ onOpenQuote }: HeaderProps) {
               <Link
                 href="/contact"
                 className={pathname === "/contact" ? "active" : ""}
-                onClick={closeMenu}
+                onClick={closeAll}
               >
                 Contact Us
               </Link>
-            </li>
-
-            {/* Mobile-only drawer actions */}
-            <li className="mobile-drawer-auth">
-              {user ? (
-                <div style={{ display: "flex", flexDirection: "column", gap: "8px", width: "100%" }}>
-                  <div style={{ padding: "8px 12px", background: "rgba(255, 255, 255, 0.05)", borderRadius: "8px", display: "flex", alignItems: "center", gap: "10px" }}>
-                    <div
-                      style={{
-                        width: "28px",
-                        height: "28px",
-                        borderRadius: "50%",
-                        background: "var(--primary)",
-                        color: "#ffffff",
-                        display: "grid",
-                        placeItems: "center",
-                        fontWeight: 800,
-                        fontSize: "0.8rem",
-                      }}
-                    >
-                      {user.name.charAt(0).toUpperCase()}
-                    </div>
-                    <div>
-                      <div style={{ fontSize: "0.9rem", fontWeight: 700, color: "#ffffff" }}>{user.name}</div>
-                      <div style={{ fontSize: "0.75rem", color: "#94a3b8" }}>{user.phone || user.email}</div>
-                    </div>
-                  </div>
-                  <Link
-                    href="/profile"
-                    onClick={closeMenu}
-                    style={{ textAlign: "center", background: "var(--primary)", color: "#ffffff", padding: "10px", borderRadius: "8px", fontWeight: 700, textDecoration: "none" }}
-                  >
-                    View Account &amp; Orders
-                  </Link>
-                  <button
-                    onClick={() => {
-                      logout();
-                      closeMenu();
-                    }}
-                    style={{ background: "rgba(239, 68, 68, 0.15)", color: "#ef4444", border: "none", padding: "10px", borderRadius: "8px", fontWeight: 700, cursor: "pointer" }}
-                  >
-                    Logout
-                  </button>
-                </div>
-              ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px", width: "100%" }}>
-                  <button
-                    onClick={() => {
-                      closeMenu();
-                      openAuthModal("login");
-                    }}
-                    style={{
-                      width: "100%",
-                      padding: "12px",
-                      background: "rgba(255, 255, 255, 0.08)",
-                      border: "1px solid rgba(255, 255, 255, 0.15)",
-                      color: "#ffffff",
-                      borderRadius: "8px",
-                      fontWeight: 700,
-                      cursor: "pointer",
-                    }}
-                  >
-                    Log In
-                  </button>
-                  <button
-                    className="btn btn-primary"
-                    onClick={() => {
-                      closeMenu();
-                      openAuthModal("signup");
-                    }}
-                    style={{
-                      width: "100%",
-                      padding: "12px",
-                      borderRadius: "8px",
-                      fontWeight: 800,
-                      justifyContent: "center",
-                    }}
-                  >
-                    Create Account (Sign Up)
-                  </button>
-                </div>
-              )}
             </li>
           </ul>
         </nav>
 
         <div className="header-actions">
-          {/* Like / Wishlist Button -> Redirects to /wishlist */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen((prev) => !prev)}
+            className="header-icon-minimal"
+            aria-label="Search clothing catalog"
+            title="Search"
+          >
+            <Icon name="search" style={{ width: "19px", height: "19px", color: "#FFFFFF" }} />
+          </button>
+
           <Link
             href="/wishlist"
-            className={`header-action-btn header-wishlist-btn ${pathname === "/wishlist" ? "active" : ""}`}
-            aria-label="View saved parts"
-            title="Wishlist / Saved Parts"
+            className="header-icon-minimal"
+            aria-label="View saved items"
+            title="Wishlist"
           >
             <Icon
               name="heart"
               style={{
-                width: "18px",
-                height: "18px",
-                color: "#ffffff",
-                fill: wishlist.length > 0 ? "#ffffff" : "none",
+                width: "19px",
+                height: "19px",
+                color: wishlist.length > 0 ? "#E8C99F" : "#FFFFFF",
+                fill: wishlist.length > 0 ? "#E8C99F" : "none",
               }}
             />
             {wishlist.length > 0 && (
-              <span className="header-badge-count">
-                {wishlist.length}
-              </span>
+              <span className="fashion-icon-badge">{wishlist.length}</span>
             )}
           </Link>
 
-          {/* Cart Button -> Redirects to /cart */}
           <Link
             href="/cart"
-            className={`header-action-btn header-cart-btn ${pathname === "/cart" ? "active" : ""}`}
-            aria-label="View shopping cart"
-            title="Shopping Cart"
+            className="header-icon-minimal"
+            aria-label="View shopping bag"
+            title="Shopping Bag"
           >
-            <Icon
-              name="cart"
-              style={{
-                width: "18px",
-                height: "18px",
-                color: "#ffffff",
-              }}
-            />
-            {itemCount > 0 && (
-              <span className="header-badge-count">
-                {itemCount}
-              </span>
-            )}
+            <Icon name="cart" style={{ width: "19px", height: "19px", color: "#FFFFFF" }} />
+            <span className="fashion-icon-badge">{itemCount}</span>
           </Link>
 
-          {/* User Profile Button (Desktop only, drawer handles mobile) */}
-          {user ? (
-            <div className="header-user-wrap" style={{ position: "relative" }}>
-              <Link
-                href="/profile"
-                className="header-user-btn"
-                title="My Profile"
-                style={{
-                  background: pathname === "/profile" ? "var(--primary)" : "rgba(255, 255, 255, 0.08)",
-                  border: pathname === "/profile" ? "1px solid var(--primary)" : "1px solid rgba(255, 255, 255, 0.16)",
-                  borderRadius: "var(--radius-full)",
-                  padding: "6px 14px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  fontSize: "0.85rem",
-                  fontWeight: 700,
-                  cursor: "pointer",
-                  color: "#ffffff",
-                  textDecoration: "none",
-                  boxShadow: pathname === "/profile" ? "0 4px 14px rgba(249, 87, 22, 0.35)" : "var(--shadow-sm)",
-                  transition: "var(--transition)",
-                }}
-              >
-                <div
-                  style={{
-                    width: "24px",
-                    height: "24px",
-                    borderRadius: "50%",
-                    background: pathname === "/profile" ? "#ffffff" : "var(--primary)",
-                    color: pathname === "/profile" ? "var(--primary)" : "#ffffff",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "0.75rem",
-                    fontWeight: 800,
-                  }}
-                >
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
-                <span className="user-name-desktop">{user.name}</span>
-                <span className="user-chevron-desktop">
-                  <Icon name="chevron-down" style={{ width: "12px", height: "12px" }} />
-                </span>
-              </Link>
-            </div>
-          ) : (
-            <div className="header-auth-desktop" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <button
-                onClick={() => openAuthModal("login")}
-                style={{
-                  background: "transparent",
-                  border: "none",
-                  color: "#cbd5e1",
-                  fontWeight: 700,
-                  fontSize: "0.88rem",
-                  cursor: "pointer",
-                  padding: "8px 12px",
-                  transition: "color 0.2s",
-                }}
-              >
-                Login
-              </button>
-              <button
-                className="btn btn-primary btn-sm"
-                onClick={() => openAuthModal("signup")}
-                style={{
-                  borderRadius: "var(--radius-full)",
-                  padding: "9px 20px",
-                  fontSize: "0.88rem",
-                  boxShadow: "0 4px 18px rgba(249, 87, 22, 0.35)",
-                }}
-              >
-                Sign Up
-              </button>
-            </div>
-          )}
-
-          {/* Mobile hamburger */}
           <button
             className="mobile-toggle"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -333,6 +267,61 @@ export function Header({ onOpenQuote }: HeaderProps) {
           </button>
         </div>
       </div>
+
+      {searchOpen && (
+        <div
+          style={{
+            background: "rgba(17, 17, 17, 0.96)",
+            borderTop: "1px solid rgba(255,255,255,0.08)",
+            padding: "12px 0",
+          }}
+        >
+          <div className="container">
+            <form
+              onSubmit={handleSearchSubmit}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                maxWidth: "640px",
+                margin: "0 auto",
+              }}
+            >
+              <input
+                type="text"
+                autoFocus
+                placeholder="Search T-Shirts, Hoodies, Jackets, Trousers..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                style={{
+                  flex: 1,
+                  padding: "10px 16px",
+                  borderRadius: "999px",
+                  border: "1px solid rgba(232,201,159,0.35)",
+                  background: "#181818",
+                  color: "#FFFFFF",
+                  fontSize: "0.9rem",
+                }}
+              />
+              <button
+                type="submit"
+                style={{
+                  padding: "10px 20px",
+                  borderRadius: "999px",
+                  border: "none",
+                  background: "#E8C99F",
+                  color: "#111111",
+                  fontWeight: 700,
+                  fontSize: "0.85rem",
+                  cursor: "pointer",
+                }}
+              >
+                Search
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

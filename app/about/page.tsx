@@ -6,13 +6,11 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Icon } from "@/components/SvgSprite";
-import { BrandPillars } from "@/components/BrandPillars";
-import { FaqSection } from "@/components/FaqSection";
 
 export const metadata: Metadata = {
-  title: "About Us | S.H.K ENTERPRISES - India's Trusted 2-Wheeler Battery Distributor",
+  title: "About Us | SHK ENTERPRISES — Luxury Streetwear & Everyday Tailoring",
   description:
-    "Learn about S.H.K ENTERPRISES, authorized distributor of genuine Nexcolle™ High-Performance Maintenance-Free Batteries across India. Delivering reliable power and nationwide supply.",
+    "Discover the story behind SHK ENTERPRISES. Heavyweight combed cotton tees, brushed French terry hoodies, and timeless contemporary silhouettes.",
 };
 
 export default function AboutPage() {
@@ -21,179 +19,122 @@ export default function AboutPage() {
       <TopBar />
       <Header />
 
-      <main style={{ backgroundColor: "#090c13", minHeight: "100vh" }}>
-        {/* About Hero */}
-        <section
-          style={{
-            background: "linear-gradient(135deg, var(--dark-base) 0%, var(--dark-surface) 100%)",
-            color: "#ffffff",
-            padding: "80px 0 60px 0",
-            marginTop: "-1px",
-            borderTop: "none",
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
-          <div className="container" style={{ position: "relative", zIndex: 1, maxWidth: "980px", textAlign: "center" }}>
-            <span className="pill-tag dark" style={{ margin: "0 auto 16px auto" }}>
-              <Icon name="bolt" style={{ color: "var(--primary-light)" }} /> The Story Behind S.H.K ENTERPRISES
-            </span>
-            <h1
-              className="notranslate"
-              translate="no"
-              style={{
-                fontSize: "clamp(2rem, 5vw, 3.2rem)",
-                fontWeight: 900,
-                lineHeight: 1.2,
-                marginBottom: "20px",
-                color: "#ffffff",
-              }}
-            >
-              Precision Components for <br />
-              <span className="gradient-text">India&apos;s Two-Wheeler Backbone</span>
+      <main style={{ backgroundColor: "#FFFFFF", minHeight: "100vh" }}>
+        <section className="fashion-page-hero">
+          <div className="container" style={{ maxWidth: "1040px" }}>
+            <div className="fashion-breadcrumb">
+              <Link href="/">Home</Link>
+              <span>/</span>
+              <span className="current">About Us</span>
+            </div>
+            <div className="fashion-hero-kicker" style={{ marginBottom: "10px" }}>
+              <span>THE STORY BEHIND SHK ENTERPRISES</span>
+              <span className="fashion-hero-kicker-line" />
+            </div>
+            <h1 className="fashion-page-title">
+              More Than Just a <span>Clothing Brand</span>
             </h1>
-            <p style={{ fontSize: "1.1rem", color: "#94a3b8", lineHeight: 1.7, maxWidth: "720px", margin: "0 auto" }}>
-              Founded with a mission to eliminate roadside breakdown risks, S.H.K ENTERPRISES is the authorized national distributor for <strong>Nexcolle&trade;</strong> high-crank, maintenance-free motorcycle batteries.
+            <p className="fashion-page-subtitle">
+              At SHK ENTERPRISES, we craft garments for self-expression—blending heavyweight architectural fabrics, timeless silhouettes, and effortless everyday comfort.
             </p>
           </div>
         </section>
 
-        {/* Core Stats Bar */}
-        <section style={{ backgroundColor: "#ffffff", borderBottom: "1px solid var(--light-border)", padding: "40px 0" }}>
+        <section style={{ backgroundColor: "#F7F4EF", borderBottom: "1px solid rgba(17,17,17,0.08)", padding: "36px 0" }}>
           <div className="container">
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "24px", textAlign: "center" }}>
               <div>
-                <div style={{ fontSize: "2.4rem", fontWeight: 900, color: "var(--primary)", fontFamily: "var(--font-heading)" }}>
-                  500+
-                </div>
-                <div style={{ fontSize: "0.9rem", color: "var(--text-muted)", fontWeight: 600 }}>
-                  Active SKUs In Stock
-                </div>
+                <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "#111111" }}>240–440</div>
+                <div style={{ fontSize: "0.85rem", color: "#5c5852", fontWeight: 600 }}>GSM Heavyweight Fabrics</div>
               </div>
               <div>
-                <div style={{ fontSize: "2.4rem", fontWeight: 900, color: "var(--primary)", fontFamily: "var(--font-heading)" }}>
-                  120+
-                </div>
-                <div style={{ fontSize: "0.9rem", color: "var(--text-muted)", fontWeight: 600 }}>
-                  Authorized Retail Dealers
-                </div>
+                <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "#111111" }}>10,000+</div>
+                <div style={{ fontSize: "0.85rem", color: "#5c5852", fontWeight: 600 }}>Wardrobes Styled</div>
               </div>
               <div>
-                <div style={{ fontSize: "2.4rem", fontWeight: 900, color: "var(--primary)", fontFamily: "var(--font-heading)" }}>
-                  15,000+
-                </div>
-                <div style={{ fontSize: "0.9rem", color: "var(--text-muted)", fontWeight: 600 }}>
-                  Engines Rebuilt &amp; Running
-                </div>
+                <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "#111111" }}>7 Days</div>
+                <div style={{ fontSize: "0.85rem", color: "#5c5852", fontWeight: 600 }}>Hassle-Free Size Exchanges</div>
               </div>
               <div>
-                <div style={{ fontSize: "2.4rem", fontWeight: 900, color: "var(--primary)", fontFamily: "var(--font-heading)" }}>
-                  99.8%
-                </div>
-                <div style={{ fontSize: "0.9rem", color: "var(--text-muted)", fontWeight: 600 }}>
-                  Fitment &amp; Ignition Reliability
-                </div>
+                <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "#111111" }}>100%</div>
+                <div style={{ fontSize: "0.85rem", color: "#5c5852", fontWeight: 600 }}>Pre-Shrunk Combed Cotton</div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Narrative & Philosophy */}
-        <section
-          style={{
-            padding: "90px 0",
-            backgroundColor: "#0e131d",
-            borderTop: "1px solid rgba(255, 255, 255, 0.06)",
-            borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
-          }}
-        >
-          <div className="container" style={{ maxWidth: "1080px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "48px", alignItems: "center" }}>
+        <section style={{ padding: "56px 0", backgroundColor: "#FFFFFF" }}>
+          <div className="container" style={{ maxWidth: "1120px" }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+                gap: "42px",
+                alignItems: "center",
+                background: "#F7F4EF",
+                borderRadius: "24px",
+                padding: "clamp(24px, 4vw, 44px)",
+                border: "1px solid rgba(17,17,17,0.08)",
+              }}
+            >
               <div>
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    fontSize: "0.78rem",
-                    fontWeight: 800,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.08em",
-                    padding: "6px 14px",
-                    borderRadius: "var(--radius-full)",
-                    background: "rgba(249, 87, 22, 0.15)",
-                    color: "#ff753e",
-                    border: "1px solid rgba(249, 87, 22, 0.35)",
-                    marginBottom: "16px",
-                  }}
-                >
-                  <Icon name="bolt" style={{ width: "13px", height: "13px", color: "var(--primary)" }} />
-                  Engineering Legacy
-                </span>
-
-                <h2
-                  style={{
-                    fontSize: "clamp(1.85rem, 3.5vw, 2.4rem)",
-                    fontWeight: 900,
-                    color: "#ffffff",
-                    margin: "12px 0 20px 0",
-                    lineHeight: 1.25,
-                    letterSpacing: "-0.01em",
-                  }}
-                >
-                  Why Mechanics Trust Our Supply Chain{" "}
-                  <span style={{ color: "var(--primary)" }}>Over Generic Market Parts</span>
+                <div className="fashion-kicker-inline">
+                  <span>OUR PHILOSOPHY</span>
+                  <span className="line" />
+                </div>
+                <h2 style={{ fontSize: "clamp(1.7rem, 3vw, 2.3rem)", fontWeight: 800, color: "#111111", lineHeight: 1.18, marginBottom: "16px" }}>
+                  Fashion Today. Confidence Forever.
                 </h2>
-
-                <p style={{ fontSize: "1rem", color: "#cbd5e1", lineHeight: 1.75, marginBottom: "16px" }}>
-                  Every mechanic in India knows the frustration of installing low-grade batteries only to face starting failures, acid leakage, or premature dead cells within months.
+                <p style={{ fontSize: "0.96rem", color: "#5c5852", lineHeight: 1.72, marginBottom: "16px" }}>
+                  Every silhouette in the SHK ENTERPRISES lineup begins with fabric weight and drape. Rather than thin fast-fashion blanks that lose shape after a single wash, we mill custom 240 GSM ring-spun jersey, 260 GSM structured pique, and 420+ GSM French terry fleece.
                 </p>
-                <p style={{ fontSize: "1rem", color: "#94a3b8", lineHeight: 1.75, marginBottom: "28px" }}>
-                  S.H.K ENTERPRISES bridges this gap by directly distributing 100% genuine, hermetically sealed maintenance-free calcium alloy battery tech (<strong style={{ color: "#ffffff" }}>Nexcolle™</strong>) built for extreme Indian weather and vibration conditions.
+                <p style={{ fontSize: "0.96rem", color: "#5c5852", lineHeight: 1.72, marginBottom: "24px" }}>
+                  Designed in India and built around a timeless Luxury Black, Warm Cream, and Champagne palette, every piece pairs effortlessly across seasons.
                 </p>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "28px" }}>
                   {[
-                    "High cold cranking amperage (CCA) guarantee",
-                    "100% factory leak-tested VRLA-AGM batteries",
-                    "Same-day dispatch for all workshop orders",
-                  ].map((text, idx) => (
+                    "Pre-shrunk, enzyme-washed cotton that resists pilling and fading",
+                    "Architectural drop-shoulder and tailored streetwear proportions",
+                    "Express pan-India shipping free above ₹999 & 7-day easy returns",
+                  ].map((item, idx) => (
                     <div key={idx} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                      <div
+                      <span
                         style={{
-                          width: "26px",
-                          height: "26px",
+                          width: "24px",
+                          height: "24px",
                           borderRadius: "50%",
-                          background: "rgba(16, 185, 129, 0.18)",
-                          border: "1px solid rgba(16, 185, 129, 0.35)",
+                          background: "#111111",
+                          color: "#E8C99F",
                           display: "grid",
                           placeItems: "center",
-                          color: "#10b981",
                           flexShrink: 0,
                         }}
                       >
-                        <Icon name="check" style={{ width: "14px", height: "14px", strokeWidth: 3 }} />
-                      </div>
-                      <span style={{ fontWeight: 700, fontSize: "0.95rem", color: "#f8fafc" }}>
-                        {text}
+                        <Icon name="check" style={{ width: "13px", height: "13px" }} />
+                      </span>
+                      <span style={{ fontSize: "0.92rem", fontWeight: 600, color: "#111111" }}>
+                        {item}
                       </span>
                     </div>
                   ))}
                 </div>
+
+                <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                  <Link href="/products" className="btn-champagne">
+                    <span>Shop Collection</span>
+                    <Icon name="arrow-right" style={{ width: "15px", height: "15px" }} />
+                  </Link>
+                  <Link href="/contact" className="btn-luxury-black">
+                    Get in Touch
+                  </Link>
+                </div>
               </div>
 
-              <div
-                style={{
-                  borderRadius: "var(--radius-xl)",
-                  overflow: "hidden",
-                  boxShadow: "0 20px 40px rgba(0, 0, 0, 0.5)",
-                  border: "1px solid rgba(255, 255, 255, 0.1)",
-                  position: "relative",
-                }}
-              >
+              <div style={{ borderRadius: "18px", overflow: "hidden", aspectRatio: "4 / 3.5", background: "#111111" }}>
                 <img
-                  src="/images/workshop.jpg"
-                  alt="S.H.K ENTERPRISES Distribution Workshop"
+                  src="/images/fashion/about-boutique.jpg"
+                  alt="SHK Enterprises Studio Showroom"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
@@ -201,98 +142,29 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Brand Focus: Nexcolle Batteries */}
-        <BrandPillars />
-
-        {/* Frequently Asked Questions for Buyers & Dealers */}
-        <FaqSection />
-
-        {/* Call to Action */}
-        <section
-          style={{
-            padding: "90px 0 100px 0",
-            backgroundColor: "#090c13",
-            color: "#ffffff",
-            borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-          }}
-        >
-          <div className="container" style={{ maxWidth: "860px", textAlign: "center" }}>
-            <span
+        <section style={{ padding: "0 0 72px", backgroundColor: "#FFFFFF" }}>
+          <div className="container" style={{ maxWidth: "1120px" }}>
+            <div
               style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                fontSize: "0.78rem",
-                fontWeight: 800,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                padding: "6px 14px",
-                borderRadius: "var(--radius-full)",
-                background: "rgba(249, 87, 22, 0.15)",
-                color: "#ff753e",
-                border: "1px solid rgba(249, 87, 22, 0.35)",
-                marginBottom: "16px",
+                background: "#111111",
+                borderRadius: "24px",
+                padding: "clamp(32px, 5vw, 56px)",
+                color: "#FFFFFF",
+                textAlign: "center",
               }}
             >
-              <Icon name="bolt" style={{ width: "13px", height: "13px", color: "var(--primary)" }} />
-              B2B Workshop Partnership
-            </span>
-
-            <h2
-              style={{
-                fontSize: "clamp(2rem, 4vw, 2.7rem)",
-                fontWeight: 900,
-                color: "#ffffff",
-                marginBottom: "16px",
-                lineHeight: 1.25,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Ready to Upgrade Your Workshop&apos;s{" "}
-              <span style={{ color: "var(--primary)" }}>Supply Chain?</span>
-            </h2>
-
-            <p
-              style={{
-                color: "#cbd5e1",
-                fontSize: "1.05rem",
-                lineHeight: 1.75,
-                marginBottom: "36px",
-                maxWidth: "680px",
-                margin: "0 auto 36px auto",
-              }}
-            >
-              Join hundreds of registered automotive retailers and mechanics benefiting from wholesale dealer discounts and priority air dispatch.
-            </p>
-
-            <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-              <Link
-                href="/contact"
-                className="btn btn-primary"
-                style={{
-                  padding: "14px 32px",
-                  fontWeight: 800,
-                  fontSize: "0.95rem",
-                  borderRadius: "var(--radius-full)",
-                  boxShadow: "0 6px 20px rgba(249, 87, 22, 0.4)",
-                }}
-              >
-                Contact Our Trade Team
-              </Link>
-              <Link
-                href="/products"
-                className="btn btn-dark"
-                style={{
-                  padding: "14px 32px",
-                  fontWeight: 800,
-                  fontSize: "0.95rem",
-                  borderRadius: "var(--radius-full)",
-                  backgroundColor: "#131926",
-                  color: "#ffffff",
-                  border: "1px solid rgba(255, 255, 255, 0.15)",
-                }}
-              >
-                Explore Online Store
+              <span style={{ fontSize: "0.75rem", letterSpacing: "0.18em", color: "#E8C99F", fontWeight: 700, textTransform: "uppercase" }}>
+                STYLE BEYOND LIMITS
+              </span>
+              <h2 style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)", fontWeight: 800, color: "#FFFFFF", margin: "10px 0 12px" }}>
+                Ready to Elevate Your Everyday Wardrobe?
+              </h2>
+              <p style={{ color: "rgba(255,255,255,0.72)", maxWidth: "560px", margin: "0 auto 24px", fontSize: "0.95rem" }}>
+                Explore our newest drop of graphic tees, essential black hoodies, indigo denim jackets, and utility trousers.
+              </p>
+              <Link href="/collections" className="btn-champagne">
+                <span>Explore Collections</span>
+                <Icon name="arrow-right" style={{ width: "15px", height: "15px" }} />
               </Link>
             </div>
           </div>

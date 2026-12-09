@@ -9,10 +9,10 @@ export interface HomeCustomization {
 }
 
 export const DEFAULT_HOME_CUSTOMIZATION: HomeCustomization = {
-  heroBadge: "100% GENUINE TWO-WHEELER BATTERIES",
-  heroHeadline: "Power Every Ride. Engineered to Last.",
+  heroBadge: "SHK ENTERPRISES",
+  heroHeadline: "Wear Your Attitude",
   heroSubtitle:
-    "Genuine Nexcolle™ high-CCA motorcycle batteries engineered for extreme Indian weather, heavy duty, and instantaneous ignition.",
+    "Upgrade your wardrobe with the latest trends and unmatched quality.",
   showCompatibilityMatrix: true,
   showBrandPillars: true,
   showWholesaleSlabs: true,

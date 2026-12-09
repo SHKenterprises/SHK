@@ -8,28 +8,25 @@ import { Icon } from "./SvgSprite";
 interface ProductQuickViewProps {
   product: Product | null;
   onClose: () => void;
-  onOpenQuote: (productName?: string) => void;
+  onOpenQuote?: (productName?: string) => void;
 }
 
 export function ProductQuickView({
   product,
   onClose,
-  onOpenQuote,
 }: ProductQuickViewProps) {
   const { addToCart, toggleWishlist, isInWishlist } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [selectedImg, setSelectedImg] = useState(0);
+  const [selectedSize, setSelectedSize] = useState("M");
 
   if (!product) return null;
 
   const isFav = isInWishlist(product.id);
-
-  // Check if bulk tier is matched
-  const currentTier = [...product.wholesaleTiers]
-    .sort((a, b) => b.minQty - a.minQty)
-    .find((t) => quantity >= t.minQty);
-
-  const unitPrice = currentTier ? currentTier.pricePerUnit : product.price;
+  const unitPrice = product.price;
+  const sizes = product.compatibleBikes?.length > 0
+    ? product.compatibleBikes
+    : ["Size S", "Size M", "Size L", "Size XL"];
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
@@ -51,8 +48,8 @@ export function ProductQuickView({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "rgba(9, 13, 22, 0.75)",
-        backdropFilter: "blur(5px)",
+        backgroundColor: "rgba(17, 17, 17, 0.72)",
+        backdropFilter: "blur(6px)",
         padding: "16px",
       }}
       onClick={(e) => {
@@ -62,18 +59,17 @@ export function ProductQuickView({
       <div
         style={{
           width: "100%",
-          maxWidth: "880px",
+          maxWidth: "860px",
           maxHeight: "90vh",
           overflowY: "auto",
-          backgroundColor: "#ffffff",
-          borderRadius: "var(--radius-lg)",
-          boxShadow: "var(--shadow-xl)",
+          backgroundColor: "#FFFFFF",
+          borderRadius: "22px",
+          boxShadow: "0 24px 60px rgba(17, 17, 17, 0.25)",
           position: "relative",
           display: "flex",
           flexDirection: "column",
         }}
       >
-        {/* Close Button */}
         <button
           onClick={onClose}
           style={{
@@ -83,29 +79,29 @@ export function ProductQuickView({
             zIndex: 10,
             width: "36px",
             height: "36px",
-            borderRadius: "var(--radius-full)",
-            background: "#f1f5f9",
-            border: "none",
+            borderRadius: "50%",
+            background: "#F7F4EF",
+            border: "1px solid rgba(17,17,17,0.1)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             cursor: "pointer",
-            color: "var(--text-main)",
+            color: "#111111",
           }}
           aria-label="Close dialog"
         >
           <Icon name="x" />
         </button>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "24px", padding: "clamp(16px, 3vw, 28px)" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "28px", padding: "clamp(20px, 3vw, 32px)" }}>
           {/* Left: Gallery */}
           <div>
             <div
               style={{
-                borderRadius: "var(--radius-md)",
+                borderRadius: "16px",
                 overflow: "hidden",
-                border: "1px solid var(--light-border)",
-                backgroundColor: "#f8fafc",
+                border: "1px solid rgba(17,17,17,0.08)",
+                backgroundColor: "#F7F4EF",
                 aspectRatio: "1 / 1",
                 position: "relative",
               }}
@@ -115,25 +111,25 @@ export function ProductQuickView({
                 alt={product.title}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
-              <span
-                style={{
-                  position: "absolute",
-                  top: "12px",
-                  left: "12px",
-                  background: "var(--primary)",
-                  color: "#fff",
-                  fontSize: "0.75rem",
-                  fontWeight: 800,
-                  padding: "4px 10px",
-                  borderRadius: "var(--radius-full)",
-                  boxShadow: "var(--shadow-red)",
-                }}
-              >
-                {product.badge}
-              </span>
+              {product.discount > 0 && (
+                <span
+                  style={{
+                    position: "absolute",
+                    top: "12px",
+                    left: "12px",
+                    background: "#E8C99F",
+                    color: "#111111",
+                    fontSize: "0.75rem",
+                    fontWeight: 800,
+                    padding: "4px 10px",
+                    borderRadius: "999px",
+                  }}
+                >
+                  {product.discount}% OFF
+                </span>
+              )}
             </div>
 
-            {/* Thumbnail selector */}
             {product.gallery.length > 1 && (
               <div style={{ display: "flex", gap: "10px", marginTop: "12px" }}>
                 {product.gallery.map((img, idx) => (
@@ -143,11 +139,12 @@ export function ProductQuickView({
                     style={{
                       width: "60px",
                       height: "60px",
-                      borderRadius: "var(--radius-sm)",
+                      borderRadius: "10px",
                       overflow: "hidden",
-                      border: selectedImg === idx ? "2px solid var(--primary)" : "1px solid var(--light-border)",
+                      border: selectedImg === idx ? "2px solid #111111" : "1px solid rgba(17,17,17,0.12)",
                       padding: 0,
                       cursor: "pointer",
+                      background: "#F7F4EF",
                     }}
                   >
                     <img src={img} alt="Thumb" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -155,193 +152,142 @@ export function ProductQuickView({
                 ))}
               </div>
             )}
-
-            {/* Wholesale Price Tiers Table */}
-            <div
-              style={{
-                marginTop: "20px",
-                padding: "16px",
-                backgroundColor: "#f8fafc",
-                borderRadius: "var(--radius-md)",
-                border: "1px solid var(--light-border)",
-              }}
-            >
-              <h5 style={{ fontSize: "0.85rem", fontWeight: 700, marginBottom: "8px", color: "var(--text-main)" }}>
-                🏬 Workshop &amp; Bulk Discount Tiers:
-              </h5>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", textAlign: "center" }}>
-                {product.wholesaleTiers.map((tier, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      padding: "8px 6px",
-                      background: quantity >= tier.minQty ? "#ecfdf5" : "#ffffff",
-                      border: quantity >= tier.minQty ? "1px solid #10b981" : "1px solid var(--light-border)",
-                      borderRadius: "var(--radius-sm)",
-                    }}
-                  >
-                    <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
-                      {tier.minQty}+ Units
-                    </div>
-                    <div style={{ fontSize: "0.9rem", fontWeight: 800, color: quantity >= tier.minQty ? "#059669" : "var(--primary)" }}>
-                      ₹{tier.pricePerUnit}
-                    </div>
-                    <div style={{ fontSize: "0.65rem", color: "#10b981", fontWeight: 700 }}>
-                      Save {tier.discountPercent}%
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Right: Product Info */}
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-              <span style={{ fontSize: "0.8rem", color: "var(--primary)", fontWeight: 700, textTransform: "uppercase" }}>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", paddingRight: "36px" }}>
+              <span style={{ fontSize: "0.76rem", color: "#5c5852", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>
                 {product.meta}
               </span>
               <button
                 onClick={() => toggleWishlist(product.id)}
                 style={{
-                  background: isFav ? "#fee2e2" : "#f1f5f9",
-                  border: "none",
-                  borderRadius: "var(--radius-full)",
-                  width: "32px",
-                  height: "32px",
+                  background: isFav ? "#111111" : "#F7F4EF",
+                  border: "1px solid rgba(17,17,17,0.1)",
+                  borderRadius: "50%",
+                  width: "34px",
+                  height: "34px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   cursor: "pointer",
-                  color: isFav ? "#dc2626" : "var(--text-muted)",
+                  color: isFav ? "#E8C99F" : "#111111",
                 }}
-                title={isFav ? "In Wishlist" : "Add to Wishlist"}
+                title={isFav ? "Saved in Wishlist" : "Save to Wishlist"}
               >
-                <Icon name="heart" />
+                <Icon name="heart" style={{ width: "16px", height: "16px", fill: isFav ? "currentColor" : "none" }} />
               </button>
             </div>
 
-            <h2 style={{ fontSize: "1.35rem", fontWeight: 800, lineHeight: 1.25, color: "var(--text-main)", marginBottom: "8px" }}>
+            <h2 style={{ fontSize: "1.45rem", fontWeight: 800, lineHeight: 1.22, color: "#111111", marginBottom: "10px" }}>
               {product.title}
             </h2>
 
-            {/* Ratings & Stock */}
-            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px", flexWrap: "wrap" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "4px", color: "var(--accent-gold)" }}>
-                <Icon name="star" style={{ width: "15px", height: "15px" }} />
-                <span style={{ fontWeight: 700, fontSize: "0.85rem", color: "var(--text-main)" }}>
-                  {product.rating}
-                </span>
-                <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
-                  ({product.reviewsCount} reviews)
-                </span>
-              </div>
-              <span style={{ color: "#cbd5e1" }}>•</span>
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  fontSize: "0.75rem",
-                  fontWeight: 700,
-                  color: "#059669",
-                  background: "#ecfdf5",
-                  padding: "2px 8px",
-                  borderRadius: "var(--radius-full)",
-                }}
-              >
-                <span
-                  style={{
-                    width: "6px",
-                    height: "6px",
-                    borderRadius: "50%",
-                    backgroundColor: "#10b981",
-                  }}
-                />
-                In Stock ({product.stock} available)
-              </span>
-            </div>
-
-            {/* Price section */}
-            <div style={{ display: "flex", alignItems: "baseline", gap: "10px", marginBottom: "16px" }}>
-              <span style={{ fontSize: "1.75rem", fontWeight: 800, color: "var(--primary)" }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: "10px", marginBottom: "14px" }}>
+              <span style={{ fontSize: "1.65rem", fontWeight: 800, color: "#111111" }}>
                 ₹{unitPrice.toLocaleString("en-IN")}
               </span>
               {product.originalPrice > unitPrice && (
-                <span style={{ fontSize: "1.1rem", textDecoration: "line-through", color: "#94a3b8" }}>
+                <span style={{ fontSize: "1.05rem", textDecoration: "line-through", color: "#8c857d" }}>
                   ₹{product.originalPrice.toLocaleString("en-IN")}
                 </span>
               )}
-              <span
-                style={{
-                  fontSize: "0.8rem",
-                  fontWeight: 800,
-                  background: "#fef2f2",
-                  color: "var(--primary)",
-                  padding: "2px 8px",
-                  borderRadius: "var(--radius-sm)",
-                }}
-              >
-                Save {Math.round(((product.originalPrice - unitPrice) / product.originalPrice) * 100)}%
-              </span>
+              {product.discount > 0 && (
+                <span
+                  style={{
+                    fontSize: "0.75rem",
+                    fontWeight: 800,
+                    background: "#E8C99F",
+                    color: "#111111",
+                    padding: "3px 9px",
+                    borderRadius: "999px",
+                  }}
+                >
+                  Save {product.discount}%
+                </span>
+              )}
             </div>
 
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: "18px" }}>
+            <p style={{ fontSize: "0.9rem", color: "#5c5852", lineHeight: 1.6, marginBottom: "18px" }}>
               {product.description}
             </p>
 
-            {/* Quantity Stepper & Buttons */}
-            <div style={{ display: "flex", gap: "12px", alignItems: "center", marginBottom: "20px" }}>
+            {/* Size Selector */}
+            <div style={{ marginBottom: "18px" }}>
+              <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#111111", marginBottom: "8px" }}>
+                Select Size
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                {sizes.map((sz, idx) => {
+                  const active = selectedSize === sz || (idx === 1 && !sizes.includes(selectedSize));
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setSelectedSize(sz)}
+                      style={{
+                        padding: "6px 12px",
+                        borderRadius: "999px",
+                        border: active ? "1px solid #111111" : "1px solid rgba(17,17,17,0.16)",
+                        background: active ? "#111111" : "#FFFFFF",
+                        color: active ? "#E8C99F" : "#111111",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {sz}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Quantity & Add to Bag */}
+            <div style={{ display: "flex", gap: "12px", alignItems: "center", marginBottom: "14px" }}>
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  border: "1px solid var(--light-border)",
-                  borderRadius: "var(--radius-md)",
+                  border: "1px solid rgba(17,17,17,0.16)",
+                  borderRadius: "999px",
                   overflow: "hidden",
                   height: "44px",
+                  background: "#F7F4EF",
                 }}
               >
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   style={{
-                    width: "38px",
+                    width: "36px",
                     height: "100%",
-                    background: "#f8fafc",
+                    background: "transparent",
                     border: "none",
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    color: "#111111",
                   }}
                 >
                   <Icon name="minus" style={{ width: "14px", height: "14px" }} />
                 </button>
-                <input
-                  type="number"
-                  min="1"
-                  max={product.stock}
-                  value={quantity}
-                  onChange={(e) => setQuantity(Math.max(1, Math.min(product.stock, parseInt(e.target.value) || 1)))}
-                  style={{
-                    width: "50px",
-                    textAlign: "center",
-                    border: "none",
-                    fontWeight: 800,
-                    fontSize: "1rem",
-                  }}
-                />
+                <span style={{ width: "36px", textAlign: "center", fontWeight: 800, fontSize: "0.95rem", color: "#111111" }}>
+                  {quantity}
+                </span>
                 <button
                   onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
                   style={{
-                    width: "38px",
+                    width: "36px",
                     height: "100%",
-                    background: "#f8fafc",
+                    background: "transparent",
                     border: "none",
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    color: "#111111",
                   }}
                 >
                   <Icon name="plus" style={{ width: "14px", height: "14px" }} />
@@ -349,86 +295,32 @@ export function ProductQuickView({
               </div>
 
               <button
-                className="btn btn-primary"
+                className="btn-champagne"
                 onClick={handleAddToCart}
                 style={{ flex: 1, height: "44px", justifyContent: "center" }}
               >
-                <Icon name="cart" /> Add to Cart (₹{(unitPrice * quantity).toLocaleString("en-IN")})
+                <Icon name="cart" style={{ width: "16px", height: "16px" }} />
+                <span>Add to Bag (₹{(unitPrice * quantity).toLocaleString("en-IN")})</span>
               </button>
             </div>
 
-            <div style={{ display: "flex", gap: "10px", marginBottom: "22px" }}>
-              <button
-                className="btn btn-dark"
-                onClick={handleBuyNow}
-                style={{ flex: 1, justifyContent: "center" }}
-              >
-                Buy Now
-              </button>
-              <button
-                className="btn btn-outline"
-                onClick={() => {
-                  onClose();
-                  onOpenQuote(product.title);
-                }}
-                style={{ justifyContent: "center" }}
-              >
-                Inquire Bulk
-              </button>
-            </div>
+            <button
+              className="btn-luxury-black"
+              onClick={handleBuyNow}
+              style={{ width: "100%", justifyContent: "center", marginBottom: "18px" }}
+            >
+              Buy Now
+            </button>
 
-            {/* Specifications Details */}
-            <div style={{ borderTop: "1px solid var(--light-border)", paddingTop: "16px" }}>
-              <h5 style={{ fontSize: "0.85rem", fontWeight: 700, marginBottom: "8px" }}>Technical Specifications:</h5>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 12px", fontSize: "0.8rem" }}>
-                {Object.entries(product.specDetails).map(([key, val]) => (
-                  <div key={key} style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ color: "var(--text-muted)" }}>{key}:</span>
-                    <strong style={{ color: "var(--text-main)" }}>{val}</strong>
+            <div style={{ borderTop: "1px solid rgba(17,17,17,0.08)", paddingTop: "14px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 12px", fontSize: "0.78rem" }}>
+                {Object.entries(product.specDetails).slice(0, 4).map(([key, val]) => (
+                  <div key={key}>
+                    <span style={{ color: "#5c5852" }}>{key}: </span>
+                    <strong style={{ color: "#111111" }}>{val}</strong>
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Compatible Bikes */}
-            <div style={{ borderTop: "1px solid var(--light-border)", paddingTop: "14px", marginTop: "14px" }}>
-              <h5 style={{ fontSize: "0.85rem", fontWeight: 700, marginBottom: "8px" }}>Verified Fitment:</h5>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-                {product.compatibleBikes.map((bike, idx) => (
-                  <span
-                    key={idx}
-                    style={{
-                      background: "#f1f5f9",
-                      color: "var(--text-main)",
-                      fontSize: "0.75rem",
-                      padding: "3px 8px",
-                      borderRadius: "var(--radius-sm)",
-                    }}
-                  >
-                    {bike}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Warranty badge */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                background: "#f8fafc",
-                padding: "10px 12px",
-                borderRadius: "var(--radius-sm)",
-                marginTop: "16px",
-                fontSize: "0.8rem",
-                color: "var(--text-muted)",
-              }}
-            >
-              <Icon name="shield-check" style={{ color: "var(--accent-green)" }} />
-              <span>
-                <strong>Warranty Guarantee:</strong> {product.warranty}
-              </span>
             </div>
           </div>
         </div>
@@ -436,4 +328,3 @@ export function ProductQuickView({
     </div>
   );
 }
-

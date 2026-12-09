@@ -1641,10 +1641,10 @@ export interface AnnouncementData {
 
 export const DEFAULT_ANNOUNCEMENT_DATA: AnnouncementData = {
   enabled: true,
-  badgeText: "Dispatch Center Live",
-  marqueeText: "Pan-India Logistics & Wholesale Supply for Verified Garages",
+  badgeText: "Free Shipping on orders above ₹999",
+  marqueeText: "Easy Returns",
   phone: "+91 98765 43210",
-  email: "sales@shkauto.in",
+  email: "care@shkenterprises.in",
 };
 
 /**
