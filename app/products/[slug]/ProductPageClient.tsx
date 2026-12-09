@@ -73,14 +73,14 @@ export function ProductPageClient({
                   overflow: "hidden",
                   background: "#F7F4EF",
                   border: "1px solid rgba(17,17,17,0.08)",
-                  aspectRatio: "1 / 1",
+                  aspectRatio: "4 / 5",
                   position: "relative",
                 }}
               >
                 <img
                   src={product.gallery[selectedImg] || product.image}
                   alt={product.title}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                 />
                 {product.discount > 0 && (
                   <span

@@ -89,6 +89,7 @@ export function Header({ onSearch }: HeaderProps) {
                 <Icon name="x" style={{ width: "20px", height: "20px" }} />
               </button>
             </li>
+
             <li>
               <Link
                 href="/"
@@ -137,11 +138,14 @@ export function Header({ onSearch }: HeaderProps) {
                     <span className="fashion-nav-dropdown-badge">SALE</span>
                   </Link>
                   <div className="fashion-nav-dropdown-divider" />
-                  <Link href="/products?category=mens" onClick={closeAll}>
-                    <span>Men&apos;s Wear</span>
+                  <Link href="/products?category=oxford" onClick={closeAll}>
+                    <span>Oxford Shirts</span>
                   </Link>
-                  <Link href="/products?category=womens" onClick={closeAll}>
-                    <span>Women&apos;s Wear</span>
+                  <Link href="/products?category=linen" onClick={closeAll}>
+                    <span>Linen Shirts</span>
+                  </Link>
+                  <Link href="/products?category=corduroy" onClick={closeAll}>
+                    <span>Corduroy Shirts</span>
                   </Link>
                 </div>
               )}
@@ -177,20 +181,20 @@ export function Header({ onSearch }: HeaderProps) {
                   <Link href="/collections?category=mens" onClick={closeAll}>
                     <span>Men&apos;s Wear</span>
                   </Link>
-                  <Link href="/collections?category=womens" onClick={closeAll}>
-                    <span>Women&apos;s Wear</span>
+                  <Link href="/collections?category=oxford" onClick={closeAll}>
+                    <span>Oxford Shirts</span>
                   </Link>
-                  <Link href="/collections?category=tshirts" onClick={closeAll}>
-                    <span>T-Shirts</span>
+                  <Link href="/collections?category=linen" onClick={closeAll}>
+                    <span>Linen Shirts</span>
                   </Link>
-                  <Link href="/collections?category=hoodies" onClick={closeAll}>
-                    <span>Hoodies</span>
+                  <Link href="/collections?category=corduroy" onClick={closeAll}>
+                    <span>Corduroy Shirts</span>
                   </Link>
-                  <Link href="/collections?category=jackets" onClick={closeAll}>
-                    <span>Jackets</span>
+                  <Link href="/collections?category=slimfit" onClick={closeAll}>
+                    <span>Slim Fit</span>
                   </Link>
-                  <Link href="/collections?category=trousers" onClick={closeAll}>
-                    <span>Trousers</span>
+                  <Link href="/collections?category=packs" onClick={closeAll}>
+                    <span>Signature Edit</span>
                   </Link>
                 </div>
               )}
@@ -290,7 +294,7 @@ export function Header({ onSearch }: HeaderProps) {
               <input
                 type="text"
                 autoFocus
-                placeholder="Search T-Shirts, Hoodies, Jackets, Trousers..."
+                placeholder="Search Oxford, Linen, Corduroy, Tees..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 style={{

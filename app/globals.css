@@ -5437,7 +5437,7 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  aspect-ratio: 4 / 4.2;
+  aspect-ratio: 3 / 4;
   background: #FFFFFF;
   border: 1px solid rgba(17, 17, 17, 0.08);
   cursor: pointer;
@@ -5458,6 +5458,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   transition: transform 0.4s ease;
 }
 .fashion-collection-card:hover img {
@@ -5529,7 +5530,7 @@
 }
 .fashion-product-img-wrap {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   background: #F7F4EF;
   overflow: hidden;
 }
@@ -5537,6 +5538,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   transition: transform 0.35s ease;
 }
 .fashion-product-card:hover .fashion-product-img-wrap img {

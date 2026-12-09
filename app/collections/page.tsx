@@ -13,12 +13,12 @@ import { FashionProductCard } from "@/components/FashionSections";
 import { PRODUCTS, CLOTHING_CATEGORIES, Product } from "@/data/products";
 
 const COLLECTION_DESCRIPTIONS: Record<string, string> = {
-  mens: "Heavyweight oversized tees, structured hoodies, and sharp urban outerwear tailored for modern menswear.",
-  womens: "Effortless relaxed silhouettes in organic pure white cotton, warm cream layers, and tailored essentials.",
-  tshirts: "240–260 GSM ring-spun combed cotton tees & polo silhouettes crafted for structure and all-day breathability.",
-  hoodies: "420–440 GSM French terry & brushed fleece hoodies with double-lined architectural hoods.",
-  jackets: "13.5 oz indigo denim trucker jackets and seasonal outerwear with antique brushed hardware.",
-  trousers: "Stretch-infused matte black cotton-twill cargo and utility trousers built for crisp movement.",
+  mens: "Garment-washed cotton shirts, oversized luxury tees, and timeless everyday menswear essentials.",
+  oxford: "Crisp button-down collar cotton Oxford shirts tailored in breathable long-staple weaves.",
+  linen: "Lightweight textured linen-cotton shirts across 8 refreshing shades for effortless warm-weather elegance.",
+  corduroy: "Imported fine-wale cotton corduroy shirts with soft touch and lasting structured drape.",
+  slimfit: "Modern slim-fit textured linen blends designed for a sharp, tailored everyday silhouette.",
+  packs: "Curated multi-shade Heritage shirt collections spanning earthy, olive, champagne, and monochrome tones.",
 };
 
 function CollectionsInner() {

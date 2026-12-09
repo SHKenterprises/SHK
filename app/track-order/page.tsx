@@ -66,9 +66,9 @@ function TrackOrderContent() {
               items: [
                 {
                   product: {
-                    title: "SHK Graphic T-Shirt",
-                    price: 799,
-                    image: "/images/fashion/prod-graphic-tee.jpg",
+                    title: "Hackett London White Oxford Shirt",
+                    price: 1499,
+                    image: "/images/hackett-white-shirt.jpeg",
                   },
                   quantity: 1,
                 },
@@ -223,7 +223,7 @@ function TrackOrderContent() {
                   {(orderData.items || []).map((it: any, i: number) => (
                     <div key={i} style={{ display: "flex", alignItems: "center", gap: "12px", background: "#F7F4EF", padding: "10px", borderRadius: "12px" }}>
                       <img
-                        src={it.product?.image || "/images/fashion/prod-graphic-tee.jpg"}
+                        src={it.product?.image || "/images/hackett-white-shirt.jpeg"}
                         alt={it.product?.title || "Item"}
                         style={{ width: "48px", height: "48px", borderRadius: "8px", objectFit: "cover" }}
                       />

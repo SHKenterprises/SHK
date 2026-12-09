@@ -17,9 +17,9 @@ interface Review {
 const REVIEWS: Review[] = [
   {
     stars: 5,
-    badge: "SHK Graphic T-Shirt",
+    badge: "Hackett White Oxford Shirt",
     quote:
-      "Amazing quality and super stylish! The 240 GSM fabric feels substantial and holds its shape after multiple washes. SHK never disappoints.",
+      "Amazing quality and super stylish! The combed cotton weave feels crisp and holds its structure after multiple washes. SHK never disappoints.",
     initials: "RM",
     avatarBg: "linear-gradient(135deg, #27272a, #111111)",
     name: "Rohan Mehta",
@@ -28,9 +28,9 @@ const REVIEWS: Review[] = [
   },
   {
     stars: 5,
-    badge: "Women's Pure White Tee",
+    badge: "Polo Sea Green Linen Shirt",
     quote:
-      "Best fashion brand in my wardrobe right now. Crisp stitching, luxury champagne packaging, and an effortless oversized drape. Highly recommended!",
+      "Best men's shirt collection in my wardrobe right now. Breathable textured linen, luxury champagne packaging, and a razor-sharp fit.",
     initials: "SP",
     avatarBg: "linear-gradient(135deg, #b8915c, #8a693d)",
     name: "Sneha Patil",
@@ -39,9 +39,9 @@ const REVIEWS: Review[] = [
   },
   {
     stars: 5,
-    badge: "Essential Hoodie",
+    badge: "Calvin Klein Corduroy Shirt",
     quote:
-      "Trendy designs and great service. The Essential Black Hoodie is insanely soft inside with zero lint. Fast pan-India delivery too.",
+      "Trendy colors and great service. The fine-wale corduroy shirt is insanely soft and looks effortless both casually and dressed up.",
     initials: "AS",
     avatarBg: "linear-gradient(135deg, #3f3f46, #18181b)",
     name: "Aman Sharma",
@@ -50,9 +50,9 @@ const REVIEWS: Review[] = [
   },
   {
     stars: 5,
-    badge: "Denim Jacket",
+    badge: "Hackett Heritage Oxford",
     quote:
-      "The 13.5 oz denim jacket fits like a bespoke piece. Heavy brushed brass buttons and reinforced seams feel genuinely high-end.",
+      "Ordered three colorways from the Heritage Oxford collection. Button-down collar roll and stitching feel genuinely bespoke.",
     initials: "KM",
     avatarBg: "linear-gradient(135deg, #1f2937, #111111)",
     name: "Kabir Malhotra",
@@ -61,9 +61,9 @@ const REVIEWS: Review[] = [
   },
   {
     stars: 5,
-    badge: "Classic Oversized Tee",
+    badge: "Polo Slim Fit Linen",
     quote:
-      "Fabric weight and drape are unreal for the price. Ordered two champagne collared tees and the essential hoodie — every piece is a 10/10.",
+      "Fabric weight and drape are unreal for the price. Easy 7-day size exchange gave me complete confidence ordering online.",
     initials: "AK",
     avatarBg: "linear-gradient(135deg, #786348, #4d3f2c)",
     name: "Ananya Kapoor",
@@ -72,9 +72,9 @@ const REVIEWS: Review[] = [
   },
   {
     stars: 5,
-    badge: "Tailored Cargo Trousers",
+    badge: "Polo Classic Washed Shirt",
     quote:
-      "Super comfortable stretch twill with clean streetwear proportions. Easy 7-day size exchange gave me complete confidence ordering online.",
+      "Garment-washed cotton feels super soft and comfortable all day. Fast delivery and neat packaging.",
     initials: "VR",
     avatarBg: "linear-gradient(135deg, #292524, #111111)",
     name: "Vikram Rathore",

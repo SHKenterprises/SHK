@@ -10,11 +10,11 @@ import { ProductQuickView } from "./ProductQuickView";
 
 const CLOTHING_CATEGORY_IDS = new Set([
   "mens",
-  "womens",
-  "tshirts",
-  "hoodies",
-  "jackets",
-  "trousers",
+  "oxford",
+  "linen",
+  "corduroy",
+  "slimfit",
+  "packs",
 ]);
 
 function useClothingProducts() {
@@ -332,7 +332,7 @@ export function PromoBanner() {
           <div
             className="fashion-promo-bg"
             style={{
-              backgroundImage: "url('/images/fashion/promo-folded-stack.jpg')",
+              backgroundImage: "url('/images/hackett-shirts-wood.jpeg')",
             }}
           />
           <div className="fashion-promo-overlay" />
@@ -376,8 +376,9 @@ export function AboutAndBestsellers({
           <div className="fashion-about-card">
             <div className="fashion-about-img-wrap">
               <img
-                src="/images/fashion/about-boutique.jpg"
-                alt="SHK Enterprises Clothing Boutique"
+                src="/images/polo-street-editorial.jpeg"
+                alt="SHK Enterprises Clothing Collection"
+                style={{ objectPosition: "top center" }}
               />
             </div>
 
@@ -420,7 +421,11 @@ export function AboutAndBestsellers({
                   className="fashion-mini-pick"
                   onClick={() => setQuickViewProduct(item)}
                 >
-                  <img src={item.image} alt={item.title} />
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    style={{ objectPosition: "top center" }}
+                  />
                   <span>{item.title}</span>
                   <strong>₹{item.price.toLocaleString("en-IN")}</strong>
                 </div>
@@ -455,7 +460,7 @@ export function FashionCatalogSection({
   const products = useClothingProducts();
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
-  const fourCards = products.slice(4, 8).length === 4 ? products.slice(4, 8) : products.slice(0, 4);
+  const fourCards = products.slice(3, 7).length === 4 ? products.slice(3, 7) : products.slice(0, 4);
 
   return (
     <section className="fashion-catalog-section" id="catalog">

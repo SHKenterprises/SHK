@@ -131,11 +131,11 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div style={{ borderRadius: "18px", overflow: "hidden", aspectRatio: "4 / 3.5", background: "#111111" }}>
+              <div style={{ borderRadius: "18px", overflow: "hidden", aspectRatio: "4 / 4.5", background: "#111111" }}>
                 <img
-                  src="/images/fashion/about-boutique.jpg"
-                  alt="SHK Enterprises Studio Showroom"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  src="/images/polo-street-editorial.jpeg"
+                  alt="SHK Enterprises Clothing Collection"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                 />
               </div>
             </div>

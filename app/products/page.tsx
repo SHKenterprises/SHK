@@ -15,11 +15,11 @@ import { getProducts } from "@/lib/supabaseService";
 
 const CLOTHING_CATEGORY_IDS = new Set([
   "mens",
-  "womens",
-  "tshirts",
-  "hoodies",
-  "jackets",
-  "trousers",
+  "oxford",
+  "linen",
+  "corduroy",
+  "slimfit",
+  "packs",
 ]);
 
 function ShopCatalogInner() {
