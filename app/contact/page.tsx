@@ -112,7 +112,7 @@ export default function ContactPage() {
               <h2 style={{ fontSize: "1.6rem", fontWeight: 800, color: "#FFFFFF", margin: "8px 0 22px" }}>
                 Frequently Asked Questions
               </h2>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: "20px" }}>
                 {FAQS.map((item) => (
                   <div key={item.q} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "20px" }}>
                     <strong style={{ display: "block", fontSize: "0.96rem", color: "#E8C99F", marginBottom: "8px" }}>

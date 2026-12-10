@@ -93,7 +93,7 @@ export function ProductQuickView({
           <Icon name="x" />
         </button>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "28px", padding: "clamp(20px, 3vw, 32px)" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: "28px", padding: "clamp(20px, 3vw, 32px)" }}>
           {/* Left: Gallery */}
           <div>
             <div

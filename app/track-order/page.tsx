@@ -168,7 +168,7 @@ function TrackOrderContent() {
           </form>
 
           {orderData && (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "24px" }}>
               <div style={{ background: "#F7F4EF", padding: "26px", borderRadius: "20px", border: "1px solid rgba(17,17,17,0.08)" }}>
                 <div style={{ fontSize: "0.76rem", fontWeight: 700, color: "#5c5852", textTransform: "uppercase", letterSpacing: "0.08em" }}>
                   Order #{orderData.orderId}

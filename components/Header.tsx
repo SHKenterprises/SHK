@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
+import { getUserDisplayFromEmail } from "@/lib/userDisplay";
 import { Icon } from "./SvgSprite";
 
 interface HeaderProps {
@@ -17,12 +19,17 @@ export function Header({ onSearch }: HeaderProps) {
   const isHome = pathname === "/";
 
   const { itemCount, wishlist } = useCart();
+  const { user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [openDropdown, setOpenDropdown] = useState<"shop" | "collections" | null>(null);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+
+  const userDisplay = user ? getUserDisplayFromEmail(user.email) : null;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,6 +46,9 @@ export function Header({ onSearch }: HeaderProps) {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
       }
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setUserMenuOpen(false);
+      }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -47,6 +57,7 @@ export function Header({ onSearch }: HeaderProps) {
   const closeAll = () => {
     setMenuOpen(false);
     setOpenDropdown(null);
+    setUserMenuOpen(false);
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -218,6 +229,112 @@ export function Header({ onSearch }: HeaderProps) {
                 Contact Us
               </Link>
             </li>
+
+            <li className="mobile-drawer-auth">
+              {user && userDisplay ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px", width: "100%" }}>
+                  <Link
+                    href="/profile"
+                    onClick={closeAll}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "8px",
+                      background: "#E8C99F",
+                      color: "#111111",
+                      padding: "11px",
+                      borderRadius: "10px",
+                      fontWeight: 700,
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: "22px",
+                        height: "22px",
+                        borderRadius: "50%",
+                        background: "#111111",
+                        color: "#E8C99F",
+                        display: "inline-grid",
+                        placeItems: "center",
+                        fontSize: "0.75rem",
+                        fontWeight: 800,
+                      }}
+                    >
+                      {userDisplay.initial}
+                    </span>
+                    <span>Profile ({userDisplay.firstName})</span>
+                  </Link>
+                  <Link
+                    href="/profile?tab=orders"
+                    onClick={closeAll}
+                    style={{
+                      textAlign: "center",
+                      background: "rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(255,255,255,0.16)",
+                      color: "#FFFFFF",
+                      padding: "10px",
+                      borderRadius: "10px",
+                      fontWeight: 700,
+                    }}
+                  >
+                    Orders
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await logout();
+                      closeAll();
+                      router.push("/login");
+                    }}
+                    style={{
+                      width: "100%",
+                      padding: "10px",
+                      background: "rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(255,255,255,0.16)",
+                      color: "#FFFFFF",
+                      borderRadius: "10px",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px", width: "100%" }}>
+                  <Link
+                    href="/login"
+                    onClick={closeAll}
+                    style={{
+                      textAlign: "center",
+                      background: "rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(255,255,255,0.16)",
+                      color: "#FFFFFF",
+                      padding: "11px",
+                      borderRadius: "10px",
+                      fontWeight: 700,
+                    }}
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={closeAll}
+                    style={{
+                      textAlign: "center",
+                      background: "#E8C99F",
+                      color: "#111111",
+                      padding: "11px",
+                      borderRadius: "10px",
+                      fontWeight: 800,
+                    }}
+                  >
+                    Create Account
+                  </Link>
+                </div>
+              )}
+            </li>
           </ul>
         </nav>
 
@@ -251,6 +368,89 @@ export function Header({ onSearch }: HeaderProps) {
               <span className="fashion-icon-badge">{wishlist.length}</span>
             )}
           </Link>
+
+          {user && userDisplay ? (
+            <div ref={userMenuRef} style={{ position: "relative", display: "inline-flex", alignItems: "center" }}>
+              <button
+                type="button"
+                onClick={() => setUserMenuOpen((prev) => !prev)}
+                className="header-user-letter-btn"
+                aria-expanded={userMenuOpen}
+                aria-label={`Account menu for ${userDisplay.firstName}`}
+                title={`${userDisplay.firstName} (${user.email})`}
+              >
+                {userDisplay.initial}
+              </button>
+
+              {userMenuOpen && (
+                <div className="header-user-dropdown">
+                  <div
+                    style={{
+                      padding: "8px 10px 10px",
+                      marginBottom: "6px",
+                      borderBottom: "1px solid rgba(255,255,255,0.1)",
+                    }}
+                  >
+                    <div style={{ fontSize: "0.86rem", fontWeight: 700, color: "#FFFFFF" }}>
+                      {userDisplay.firstName}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: "0.73rem",
+                        color: "rgba(255,255,255,0.62)",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {user.email}
+                    </div>
+                  </div>
+
+                  <Link href="/profile" onClick={closeAll} className="header-user-dropdown-link">
+                    <Icon name="user" style={{ width: "15px", height: "15px" }} />
+                    <span>Profile</span>
+                  </Link>
+
+                  <Link href="/profile?tab=orders" onClick={closeAll} className="header-user-dropdown-link">
+                    <Icon name="package" style={{ width: "15px", height: "15px" }} />
+                    <span>Orders</span>
+                  </Link>
+
+                  <div style={{ height: "1px", background: "rgba(255,255,255,0.1)", margin: "6px 0" }} />
+
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await logout();
+                      closeAll();
+                      router.push("/login");
+                    }}
+                    className="header-user-signout-btn"
+                  >
+                    <Icon name="logout" style={{ width: "15px", height: "15px" }} />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="header-icon-minimal"
+              aria-label="Sign In or Register"
+              title="Sign In / Register"
+            >
+              <Icon
+                name="user"
+                style={{
+                  width: "19px",
+                  height: "19px",
+                  color: "#FFFFFF",
+                }}
+              />
+            </Link>
+          )}
 
           <Link
             href="/cart"

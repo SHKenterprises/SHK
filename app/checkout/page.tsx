@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { TopBar } from "@/components/TopBar";
@@ -8,11 +8,13 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 import { Icon } from "@/components/SvgSprite";
 import { createOrder } from "@/lib/supabaseService";
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const { user } = useAuth();
   const {
     items,
     subtotal,
@@ -32,6 +34,17 @@ export default function CheckoutPage() {
   const [deliveryMethod, setDeliveryMethod] = useState<"standard" | "express">("standard");
   const [paymentMethod, setPaymentMethod] = useState<"upi" | "cod">("upi");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    setFullName((prev) => prev || user.name || "");
+    setPhone((prev) => prev || user.phone || "");
+    setEmail((prev) => prev || user.email || "");
+    setAddress((prev) => prev || user.address || "");
+    setCity((prev) => prev || user.city || "");
+    if (user.state) setState(user.state);
+    setPinCode((prev) => prev || user.pincode || "");
+  }, [user]);
 
   const expressFee = deliveryMethod === "express" ? 149 : 0;
   const baseShipping = subtotal >= 999 ? 0 : shippingFee;
@@ -74,6 +87,7 @@ export default function CheckoutPage() {
     try {
       await createOrder({
         orderNumber: orderId,
+        userId: user?.id,
         customerName: fullName,
         customerEmail: email || "guest@shkenterprises.in",
         customerPhone: phone,

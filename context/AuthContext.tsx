@@ -1,188 +1,153 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { saveUserProfile } from "@/lib/supabaseService";
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 
-export interface User {
+export interface AuthUser {
+  id: string;
   name: string;
   email: string;
   phone: string;
-  accountType: "workshop" | "retailer" | "rider";
-  workshopName?: string;
-  gstin?: string;
-  address?: string;
-  city?: string;
-  state?: string;
-  pincode?: string;
+  address: string;
+  city: string;
+  state: string;
+  pincode: string;
+  role: "customer" | "admin";
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
 }
 
 interface AuthContextType {
-  user: User | null;
-  login: (emailOrPhone: string, password: string) => Promise<{ success: boolean; message?: string }>;
-  signup: (userData: {
+  user: AuthUser | null;
+  loading: boolean;
+  refreshUser: () => Promise<void>;
+  login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
+  register: (input: {
     name: string;
     email: string;
     phone: string;
-    accountType: "workshop" | "retailer" | "rider";
     password: string;
-  }) => Promise<{ success: boolean; message?: string }>;
-  updateUser: (data: Partial<User>) => void;
-  logout: () => void;
-  isAuthModalOpen: boolean;
-  authMode: "login" | "signup";
-  openAuthModal: (mode?: "login" | "signup") => void;
-  closeAuthModal: () => void;
+  }) => Promise<{ success: boolean; error?: string }>;
+  updateProfile: (input: {
+    name?: string;
+    phone?: string;
+    address?: string;
+    city?: string;
+    state?: string;
+    pincode?: string;
+  }) => Promise<{ success: boolean; error?: string }>;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
-  const [mounted, setMounted] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const refreshUser = useCallback(async () => {
     try {
-      const savedUser = localStorage.getItem("shk_auth_user");
-      if (savedUser) {
-        try {
-          const parsed = JSON.parse(savedUser);
-          if (parsed && typeof parsed === "object") {
-            setUser(parsed);
-            if (parsed.email || parsed.phone) {
-              try {
-                const cleanPhone = (parsed.phone || "").replace(/\D/g, "");
-                const custId = `CUST-${cleanPhone ? cleanPhone.slice(-6) : Math.floor(Math.random() * 90000 + 10000)}`;
-                const newCustItem = {
-                  id: custId,
-                  name: parsed.name || "Trade Customer",
-                  garage: parsed.workshopName || (parsed.accountType === "workshop" ? "Authorized Workshop" : "Trade Partner Garage"),
-                  city: parsed.city || "Patna",
-                  state: parsed.state || "Bihar",
-                  phone: parsed.phone ? (parsed.phone.startsWith("+91") ? parsed.phone : `+91 ${parsed.phone}`) : "",
-                  email: parsed.email || "",
-                  tier: parsed.accountType === "workshop" ? "Gold Wholesale Partner" : "Retail Mechanic",
-                  ordersCount: 0,
-                  totalSpend: 0,
-                  verified: true,
-                  joinedDate: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
-                };
-                const existing = JSON.parse(localStorage.getItem("shk_custom_customers") || "[]");
-                const filtered = existing.filter((c: any) => c.email !== parsed.email && c.phone !== parsed.phone);
-                localStorage.setItem("shk_custom_customers", JSON.stringify([newCustItem, ...filtered]));
-              } catch {}
-            }
-          }
-        } catch {
-          localStorage.removeItem("shk_auth_user");
-        }
+      const res = await fetch("/api/auth/me", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        setUser(data?.authenticated ? data.user : null);
+      } else {
+        setUser(null);
       }
     } catch {
-      // Ignore
+      setUser(null);
+    } finally {
+      setLoading(false);
     }
-    setMounted(true);
   }, []);
 
-  const login = async (emailOrPhone: string, _pass: string) => {
-    // Simulated authentication
-    const displayName = emailOrPhone.includes("@")
-      ? emailOrPhone.split("@")[0]
-      : "Garage Partner";
+  useEffect(() => {
+    refreshUser();
+  }, [refreshUser]);
 
-    const formattedName = displayName.charAt(0).toUpperCase() + displayName.slice(1);
-    const loggedUser: User = {
-      name: formattedName,
-      email: emailOrPhone.includes("@") ? emailOrPhone : `${emailOrPhone}@shkauto.in`,
-      phone: emailOrPhone.match(/^\d+$/) ? emailOrPhone : "+91 98765 43210",
-      accountType: "workshop",
-    };
-
-    setUser(loggedUser);
+  const login = async (email: string, password: string) => {
     try {
-      localStorage.setItem("shk_auth_user", JSON.stringify(loggedUser));
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        return { success: false, error: data?.error || "Login failed." };
+      }
+      setUser(data.user || null);
+      return { success: true };
     } catch {
-      // Ignore
+      return { success: false, error: "Network error while signing in." };
     }
-    setIsAuthModalOpen(false);
-    return { success: true };
   };
 
-  const signup = async (userData: {
+  const register = async (input: {
     name: string;
     email: string;
     phone: string;
-    accountType: "workshop" | "retailer" | "rider";
     password: string;
   }) => {
-    const newUser: User = {
-      name: userData.name,
-      email: userData.email,
-      phone: userData.phone,
-      accountType: userData.accountType,
-    };
-
-    setUser(newUser);
     try {
-      localStorage.setItem("shk_auth_user", JSON.stringify(newUser));
-    } catch {
-      // Ignore
-    }
-
-    // Save profile to Supabase database
-    saveUserProfile(newUser).catch((err) => console.warn("Supabase profile sync:", err));
-
-    setIsAuthModalOpen(false);
-    return { success: true };
-  };
-
-  const updateUser = (data: Partial<User>) => {
-    setUser((prev) => {
-      if (!prev) return null;
-      const updated = { ...prev, ...data };
-      try {
-        localStorage.setItem("shk_auth_user", JSON.stringify(updated));
-      } catch {
-        // Ignore
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        return { success: false, error: data?.error || "Registration failed." };
       }
-
-      // Sync updated profile to Supabase
-      saveUserProfile(updated).catch((err) => console.warn("Supabase profile update:", err));
-
-      return updated;
-    });
-  };
-
-  const logout = () => {
-    setUser(null);
-    try {
-      localStorage.removeItem("shk_auth_user");
+      setUser(data.user || null);
+      return { success: true };
     } catch {
-      // Ignore
+      return { success: false, error: "Network error while creating account." };
     }
   };
 
-  const openAuthModal = (mode: "login" | "signup" = "login") => {
-    setAuthMode(mode);
-    setIsAuthModalOpen(true);
+  const updateProfile = async (input: {
+    name?: string;
+    phone?: string;
+    address?: string;
+    city?: string;
+    state?: string;
+    pincode?: string;
+  }) => {
+    try {
+      const res = await fetch("/api/auth/me", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        return { success: false, error: data?.error || "Failed to update profile." };
+      }
+      setUser(data.user || null);
+      return { success: true };
+    } catch {
+      return { success: false, error: "Network error while updating profile." };
+    }
   };
 
-  const closeAuthModal = () => {
-    setIsAuthModalOpen(false);
+  const logout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch {}
+    setUser(null);
   };
 
   return (
     <AuthContext.Provider
       value={{
         user,
+        loading,
+        refreshUser,
         login,
-        signup,
-        updateUser,
+        register,
+        updateProfile,
         logout,
-        isAuthModalOpen,
-        authMode,
-        openAuthModal,
-        closeAuthModal,
       }}
     >
       {children}
@@ -197,4 +162,3 @@ export function useAuth() {
   }
   return context;
 }
-
