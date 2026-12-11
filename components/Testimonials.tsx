@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect, useCallback } from "react";
 import { Icon } from "./SvgSprite";
 
 interface Review {
+  id?: string;
   stars: number;
   badge: string;
   quote: string;
@@ -14,8 +15,9 @@ interface Review {
   location: string;
 }
 
-const REVIEWS: Review[] = [
+const DEFAULT_REVIEWS: Review[] = [
   {
+    id: "client-1",
     stars: 5,
     badge: "Hackett White Oxford Shirt",
     quote:
@@ -27,6 +29,7 @@ const REVIEWS: Review[] = [
     location: "Mumbai, Maharashtra",
   },
   {
+    id: "client-2",
     stars: 5,
     badge: "Polo Sea Green Linen Shirt",
     quote:
@@ -38,6 +41,7 @@ const REVIEWS: Review[] = [
     location: "Pune, Maharashtra",
   },
   {
+    id: "client-3",
     stars: 5,
     badge: "Calvin Klein Corduroy Shirt",
     quote:
@@ -49,6 +53,7 @@ const REVIEWS: Review[] = [
     location: "New Delhi",
   },
   {
+    id: "client-4",
     stars: 5,
     badge: "Hackett Heritage Oxford",
     quote:
@@ -60,6 +65,7 @@ const REVIEWS: Review[] = [
     location: "Bengaluru, Karnataka",
   },
   {
+    id: "client-5",
     stars: 5,
     badge: "Polo Slim Fit Linen",
     quote:
@@ -71,6 +77,7 @@ const REVIEWS: Review[] = [
     location: "Chandigarh",
   },
   {
+    id: "client-6",
     stars: 5,
     badge: "Polo Classic Washed Shirt",
     quote:
@@ -83,9 +90,8 @@ const REVIEWS: Review[] = [
   },
 ];
 
-const DUPLICATED_REVIEWS = [...REVIEWS, ...REVIEWS];
-
 export function Testimonials() {
+  const [reviews, setReviews] = useState<Review[]>(DEFAULT_REVIEWS);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
   const animRef = useRef<number | null>(null);
@@ -93,8 +99,35 @@ export function Testimonials() {
   const scrollPosRef = useRef<number>(0);
   const isInteractingRef = useRef<boolean>(false);
 
+  const loadTestimonials = useCallback(async () => {
+    try {
+      const res = await fetch("/api/testimonials", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data?.testimonials)) {
+        setReviews(data.testimonials);
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    loadTestimonials();
+
+    const handleRefresh = () => loadTestimonials();
+    window.addEventListener("shk_testimonials_updated", handleRefresh);
+    window.addEventListener("focus", handleRefresh);
+    return () => {
+      window.removeEventListener("shk_testimonials_updated", handleRefresh);
+      window.removeEventListener("focus", handleRefresh);
+    };
+  }, [loadTestimonials]);
+
+  const displayReviews =
+    reviews.length >= 2 ? [...reviews, ...reviews] : reviews;
+
   // Smooth automatic infinite horizontal slider
   useEffect(() => {
+    if (reviews.length < 2) return;
     const container = scrollRef.current;
     if (!container) return;
 
@@ -128,10 +161,10 @@ export function Testimonials() {
     return () => {
       if (animRef.current) cancelAnimationFrame(animRef.current);
     };
-  }, [isPaused]);
+  }, [isPaused, reviews.length]);
 
   const handleScroll = useCallback(() => {
-    if (scrollRef.current) {
+    if (scrollRef.current && reviews.length >= 2) {
       const container = scrollRef.current;
       const halfWidth = container.scrollWidth / 2;
       if (halfWidth > 0) {
@@ -143,7 +176,9 @@ export function Testimonials() {
       }
       scrollPosRef.current = container.scrollLeft;
     }
-  }, []);
+  }, [reviews.length]);
+
+  if (reviews.length === 0) return null;
 
   return (
     <section className="section reviews-section fashion-reviews-section" id="reviews">
@@ -175,8 +210,8 @@ export function Testimonials() {
             role="region"
             aria-label="Customer testimonials automatic slider"
           >
-            {DUPLICATED_REVIEWS.map((rev, idx) => (
-              <div key={idx} className="review-card fashion-review-card">
+            {displayReviews.map((rev, idx) => (
+              <div key={`${rev.id || idx}-${idx}`} className="review-card fashion-review-card">
                 <div className="fashion-review-row">
                   <div
                     className="reviewer-avatar fashion-reviewer-avatar"
@@ -212,7 +247,7 @@ export function Testimonials() {
                   <div>
                     <strong className="fashion-reviewer-name">{rev.name}</strong>
                     <span className="fashion-reviewer-meta">
-                      {rev.role} &bull; {rev.location}
+                      {rev.role}{rev.location ? ` • ${rev.location}` : ""}
                     </span>
                   </div>
                   <div className="stars-row fashion-stars">

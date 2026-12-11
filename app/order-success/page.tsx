@@ -22,10 +22,34 @@ function OrderSuccessContent() {
         setOrder(JSON.parse(saved));
       }
     } catch {}
+
+    fetch(`/api/orders/track?orderId=${encodeURIComponent(orderId)}`, {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.order) {
+          setOrder((prev: any) => ({
+            ...(prev || {}),
+            orderId: data.order.order_number,
+            status: data.order.status,
+            customer: {
+              ...(prev?.customer || {}),
+              fullName: data.order.customer_name || prev?.customer?.fullName,
+            },
+            payment: {
+              ...(prev?.payment || {}),
+              total: data.order.total ?? prev?.payment?.total,
+            },
+          }));
+        }
+      })
+      .catch(() => {});
   }, [orderId]);
 
   const customerName = order?.customer?.fullName || "Valued Customer";
-  const total = order?.payment?.total || 1299;
+  const total = order?.payment?.total ?? 1299;
+  const status = order?.status || "Pending";
 
   return (
     <main style={{ backgroundColor: "#FFFFFF", minHeight: "85vh", padding: "56px 0 84px" }}>
@@ -64,14 +88,16 @@ function OrderSuccessContent() {
           </h1>
 
           <p style={{ color: "#5c5852", fontSize: "0.95rem", maxWidth: "500px", margin: "0 auto 22px" }}>
-            Your SHK ENTERPRISES order is confirmed and being prepared for dispatch within 24 hours.
+            Your SHK ENTERPRISES order is confirmed. You can track live status updates anytime in your account Orders dashboard.
           </p>
 
           <div
             style={{
               display: "inline-flex",
               alignItems: "center",
-              gap: "12px",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: "10px",
               background: "#FFFFFF",
               padding: "10px 20px",
               borderRadius: "999px",
@@ -85,14 +111,26 @@ function OrderSuccessContent() {
             <strong style={{ color: "#111111" }}>{orderId}</strong>
             <span>&bull;</span>
             <span>₹{Number(total).toLocaleString("en-IN")}</span>
+            <span>&bull;</span>
+            <span
+              style={{
+                padding: "3px 10px",
+                borderRadius: "999px",
+                background: "#111111",
+                color: "#E8C99F",
+                fontSize: "0.76rem",
+              }}
+            >
+              {status}
+            </span>
           </div>
 
           <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href={`/track-order?orderId=${orderId}`} className="btn-champagne">
-              Track Order
+            <Link href="/profile?tab=orders" className="btn-champagne">
+              View My Orders
             </Link>
-            <Link href="/products" className="btn-luxury-black">
-              Continue Shopping
+            <Link href={`/track-order?orderId=${encodeURIComponent(orderId)}`} className="btn-luxury-black">
+              Track Order
             </Link>
           </div>
         </div>

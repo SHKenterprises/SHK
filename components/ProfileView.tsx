@@ -13,8 +13,13 @@ import { getUserDisplayFromEmail } from "@/lib/userDisplay";
 interface UserOrder {
   id?: string;
   order_number?: string;
+  customer_name?: string;
   customer_email?: string;
+  customer_phone?: string;
   total?: number;
+  subtotal?: number;
+  discount?: number;
+  shipping_fee?: number;
   status?: string;
   payment_method?: string;
   delivery_method?: string;
@@ -24,15 +29,45 @@ interface UserOrder {
   pincode?: string;
   tracking_number?: string | null;
   items?: Array<{
+    productId?: string;
     title?: string;
     name?: string;
+    image?: string;
     quantity?: number;
     qty?: number;
     price?: number;
     size?: string;
-    product?: { title?: string; price?: number };
+    product?: { title?: string; price?: number; image?: string };
   }>;
   created_at?: string;
+  updated_at?: string;
+}
+
+const ORDER_STEPS = ["Pending", "Processing", "Dispatched", "Delivered"] as const;
+
+function getUserOrderBadgeStyle(status?: string): React.CSSProperties {
+  const s = (status || "Pending").toLowerCase();
+  if (s === "delivered") {
+    return { background: "#ecfdf5", color: "#065f46", border: "1px solid #a7f3d0" };
+  }
+  if (s === "dispatched") {
+    return { background: "#111111", color: "#E8C99F", border: "1px solid #111111" };
+  }
+  if (s === "processing") {
+    return { background: "#E8C99F", color: "#111111", border: "1px solid rgba(17,17,17,0.16)" };
+  }
+  if (s === "cancelled") {
+    return { background: "#fef2f2", color: "#b91c1c", border: "1px solid #fecaca" };
+  }
+  return { background: "#fef3c7", color: "#92400e", border: "1px solid #fde68a" };
+}
+
+function getOrderStageIndex(status?: string): number {
+  const s = (status || "Pending").toLowerCase();
+  if (s === "delivered") return 3;
+  if (s === "dispatched") return 2;
+  if (s === "processing") return 1;
+  return 0;
 }
 
 function ProfileContent() {
@@ -73,58 +108,32 @@ function ProfileContent() {
     }
   }, [loading, user, router]);
 
-  useEffect(() => {
-    if (!user || activeTab !== "orders") return;
-
-    let cancelled = false;
+  const fetchUserOrders = React.useCallback(async () => {
+    if (!user) return;
     setOrdersLoading(true);
-
-    const loadOrders = async () => {
-      let dbOrders: UserOrder[] = [];
-      try {
-        const res = await fetch("/api/auth/orders", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data?.orders)) {
-            dbOrders = data.orders;
-          }
-        }
-      } catch {}
-
-      let localOrders: UserOrder[] = [];
-      try {
-        const raw = localStorage.getItem("shk_all_orders");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            localOrders = parsed.filter(
-              (o: UserOrder) =>
-                !o.customer_email ||
-                o.customer_email.toLowerCase() === user.email.toLowerCase()
-            );
-          }
-        }
-      } catch {}
-
-      const mergedMap = new Map<string, UserOrder>();
-      for (const o of [...dbOrders, ...localOrders]) {
-        const key = o.order_number || o.id || "";
-        if (key && !mergedMap.has(key)) {
-          mergedMap.set(key, o);
-        }
+    try {
+      const res = await fetch("/api/auth/orders", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        setOrders(Array.isArray(data?.orders) ? data.orders : []);
       }
+    } catch {} finally {
+      setOrdersLoading(false);
+    }
+  }, [user]);
 
-      if (!cancelled) {
-        setOrders(Array.from(mergedMap.values()));
-        setOrdersLoading(false);
+  useEffect(() => {
+    if (!user) return;
+    fetchUserOrders();
+
+    const onFocus = () => {
+      if (activeTab === "orders") {
+        fetchUserOrders();
       }
     };
-
-    loadOrders();
-    return () => {
-      cancelled = true;
-    };
-  }, [user, activeTab]);
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, [user, activeTab, fetchUserOrders]);
 
   const handleTabSwitch = (tab: "profile" | "orders") => {
     setActiveTab(tab);
@@ -278,6 +287,7 @@ function ProfileContent() {
                 style={{
                   display: "flex",
                   alignItems: "center",
+                  justifyContent: "space-between",
                   gap: "10px",
                   padding: "10px 12px",
                   borderRadius: "10px",
@@ -290,8 +300,24 @@ function ProfileContent() {
                   textAlign: "left",
                 }}
               >
-                <Icon name="package" style={{ width: "16px", height: "16px" }} />
-                <span>Orders</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
+                  <Icon name="package" style={{ width: "16px", height: "16px" }} />
+                  <span>Orders</span>
+                </span>
+                {orders.length > 0 && (
+                  <span
+                    style={{
+                      fontSize: "0.7rem",
+                      fontWeight: 800,
+                      padding: "2px 7px",
+                      borderRadius: "999px",
+                      background: activeTab === "orders" ? "#E8C99F" : "#111111",
+                      color: activeTab === "orders" ? "#111111" : "#E8C99F",
+                    }}
+                  >
+                    {orders.length}
+                  </span>
+                )}
               </button>
             </nav>
 
@@ -542,12 +568,31 @@ function ProfileContent() {
                     My Orders
                   </h1>
                   <p style={{ fontSize: "0.86rem", color: "#5c5852", margin: 0 }}>
-                    View your recent clothing orders and delivery status.
+                    Track your clothing orders and live fulfillment status.
                   </p>
                 </div>
-                <Link href="/products" className="btn-champagne" style={{ padding: "9px 18px", fontSize: "0.84rem" }}>
-                  <span>Shop More</span>
-                </Link>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    onClick={fetchUserOrders}
+                    disabled={ordersLoading}
+                    style={{
+                      padding: "9px 14px",
+                      borderRadius: "999px",
+                      border: "1px solid rgba(17,17,17,0.16)",
+                      background: "#FFFFFF",
+                      color: "#111111",
+                      fontSize: "0.8rem",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {ordersLoading ? "Refreshing..." : "Refresh Status"}
+                  </button>
+                  <Link href="/products" className="btn-champagne" style={{ padding: "9px 18px", fontSize: "0.84rem" }}>
+                    <span>Shop More</span>
+                  </Link>
+                </div>
               </div>
 
               {ordersLoading ? (
@@ -584,6 +629,9 @@ function ProfileContent() {
                         })
                       : "";
                     const itemsList = Array.isArray(ord.items) ? ord.items : [];
+                    const currentStatus = ord.status || "Pending";
+                    const isCancelled = currentStatus.toLowerCase() === "cancelled";
+                    const stageIndex = getOrderStageIndex(currentStatus);
 
                     return (
                       <div
@@ -595,46 +643,82 @@ function ProfileContent() {
                           border: "1px solid rgba(17,17,17,0.08)",
                           display: "flex",
                           flexDirection: "column",
-                          gap: "12px",
+                          gap: "14px",
                         }}
                       >
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
                           <div>
-                            <strong style={{ fontSize: "0.98rem", color: "#111111" }}>#{orderNum}</strong>
+                            <strong style={{ fontSize: "1rem", color: "#111111" }}>#{orderNum}</strong>
                             {createdLabel && (
                               <span style={{ fontSize: "0.78rem", color: "#5c5852", marginLeft: "10px" }}>
-                                {createdLabel}
+                                Placed on {createdLabel}
                               </span>
                             )}
                           </div>
                           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                             <span
                               style={{
-                                padding: "4px 10px",
+                                ...getUserOrderBadgeStyle(currentStatus),
+                                padding: "4px 12px",
                                 borderRadius: "999px",
-                                background: "#111111",
-                                color: "#E8C99F",
                                 fontSize: "0.74rem",
-                                fontWeight: 700,
+                                fontWeight: 800,
                               }}
                             >
-                              {ord.status || "Processing"}
+                              {currentStatus}
                             </span>
-                            <strong style={{ fontSize: "0.98rem", color: "#111111" }}>
+                            <strong style={{ fontSize: "1rem", color: "#111111" }}>
                               ₹{Number(ord.total || 0).toLocaleString("en-IN")}
                             </strong>
                           </div>
                         </div>
 
-                        {itemsList.length > 0 && (
-                          <div style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "0.84rem", color: "#5c5852" }}>
-                            {itemsList.map((it, i) => {
-                              const label = it.title || it.name || it.product?.title || "Item";
-                              const qty = it.quantity || it.qty || 1;
+                        {/* Live Order Status Progress */}
+                        {isCancelled ? (
+                          <div
+                            style={{
+                              background: "#fef2f2",
+                              border: "1px solid #fecaca",
+                              color: "#b91c1c",
+                              borderRadius: "10px",
+                              padding: "8px 12px",
+                              fontSize: "0.78rem",
+                              fontWeight: 700,
+                            }}
+                          >
+                            Order Cancelled
+                          </div>
+                        ) : (
+                          <div
+                            style={{
+                              display: "grid",
+                              gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+                              gap: "6px",
+                              background: "#F7F4EF",
+                              padding: "10px 12px",
+                              borderRadius: "10px",
+                            }}
+                          >
+                            {ORDER_STEPS.map((stepName, idx) => {
+                              const done = idx <= stageIndex;
                               return (
-                                <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: "10px" }}>
-                                  <span>
-                                    {label} × {qty}
+                                <div key={stepName} style={{ textAlign: "center" }}>
+                                  <div
+                                    style={{
+                                      height: "4px",
+                                      borderRadius: "999px",
+                                      background: done ? "#111111" : "rgba(17,17,17,0.14)",
+                                      marginBottom: "6px",
+                                    }}
+                                  />
+                                  <span
+                                    style={{
+                                      fontSize: "0.7rem",
+                                      fontWeight: done ? 800 : 600,
+                                      color: done ? "#111111" : "#8c857d",
+                                    }}
+                                  >
+                                    {stepName}
                                   </span>
                                 </div>
                               );
@@ -642,15 +726,80 @@ function ProfileContent() {
                           </div>
                         )}
 
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", paddingTop: "10px", borderTop: "1px solid rgba(17,17,17,0.06)", fontSize: "0.8rem", color: "#5c5852" }}>
-                          <span>
-                            {ord.city ? `${ord.city}, ${ord.state || ""}` : "Order placed"}
-                          </span>
+                        {itemsList.length > 0 && (
+                          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                            {itemsList.map((it, i) => {
+                              const label = it.title || it.name || it.product?.title || "Item";
+                              const qty = it.quantity || it.qty || 1;
+                              const unitPrice = Number(it.price ?? it.product?.price ?? 0);
+                              const thumb = it.image || it.product?.image || "/images/polo-street-editorial.jpeg";
+                              return (
+                                <div
+                                  key={i}
+                                  style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "space-between",
+                                    gap: "10px",
+                                    fontSize: "0.84rem",
+                                    color: "#111111",
+                                    background: "#F7F4EF",
+                                    padding: "8px 10px",
+                                    borderRadius: "10px",
+                                  }}
+                                >
+                                  <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+                                    <img
+                                      src={thumb}
+                                      alt={label}
+                                      style={{
+                                        width: "38px",
+                                        height: "38px",
+                                        borderRadius: "7px",
+                                        objectFit: "cover",
+                                        objectPosition: "top center",
+                                        flexShrink: 0,
+                                      }}
+                                    />
+                                    <div style={{ minWidth: 0 }}>
+                                      <div style={{ fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                                        {label}
+                                      </div>
+                                      <div style={{ fontSize: "0.74rem", color: "#5c5852" }}>
+                                        Qty: {qty}{it.size ? ` · ${it.size}` : ""}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  {unitPrice > 0 && (
+                                    <strong style={{ fontSize: "0.84rem", flexShrink: 0 }}>
+                                      ₹{(unitPrice * qty).toLocaleString("en-IN")}
+                                    </strong>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", paddingTop: "10px", borderTop: "1px solid rgba(17,17,17,0.06)", fontSize: "0.78rem", color: "#5c5852" }}>
+                          <div>
+                            <span>
+                              {[ord.address, ord.city, ord.state, ord.pincode].filter(Boolean).join(", ") || "Order placed"}
+                            </span>
+                            <span style={{ marginLeft: "8px", fontWeight: 700, color: "#111111" }}>
+                              · {(ord.payment_method || "upi").toUpperCase()} · {ord.delivery_method === "express" ? "Express" : "Standard"}
+                            </span>
+                            {ord.tracking_number && (
+                              <span style={{ marginLeft: "8px", fontWeight: 700, color: "#111111" }}>
+                                · Tracking: {ord.tracking_number}
+                              </span>
+                            )}
+                          </div>
                           <Link
-                            href={`/order-success?orderId=${encodeURIComponent(orderNum)}`}
+                            href={`/track-order?orderId=${encodeURIComponent(orderNum)}`}
                             style={{ color: "#111111", fontWeight: 700, textDecoration: "underline" }}
                           >
-                            View Order Details
+                            Track Timeline
                           </Link>
                         </div>
                       </div>

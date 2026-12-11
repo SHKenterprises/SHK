@@ -1526,6 +1526,7 @@ export async function getHeroSlides(): Promise<HeroSlideItem[]> {
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) return data;
+      if (Array.isArray(data?.slides) && data.slides.length > 0) return data.slides;
     }
   } catch (err) {
     console.warn("fetch /api/hero-slides error:", err);

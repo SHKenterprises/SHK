@@ -42,7 +42,9 @@ export function Hero({ badge, headline, subtitle, slides }: HeroProps) {
     return () => clearInterval(interval);
   }, [activeSlides.length]);
 
-  const currentSlide = activeSlides.length > 0 ? activeSlides[currentSlideIndex] : null;
+  const safeIndex =
+    activeSlides.length > 0 ? currentSlideIndex % activeSlides.length : 0;
+  const currentSlide = activeSlides.length > 0 ? activeSlides[safeIndex] : null;
   const currentBadge = currentSlide ? currentSlide.badge : badge || "SHK ENTERPRISES";
   const currentHeadline = currentSlide ? currentSlide.title : headline || "Wear Your Attitude";
   const currentSubtitle =
@@ -51,7 +53,7 @@ export function Hero({ badge, headline, subtitle, slides }: HeroProps) {
       : subtitle || "Upgrade your wardrobe with the latest trends and unmatched quality.";
   const currentCtaText = currentSlide?.ctaText || "Shop Now";
   const currentCtaLink = currentSlide?.ctaLink || "#new-arrivals";
-  const bgImage = currentSlide?.image || "/images/hero-image.png";
+  const bgImage = currentSlide ? currentSlide.image || "" : "/images/hero-image.png";
 
   const scrollToNext = () => {
     const el = document.getElementById("collections") || document.getElementById("new-arrivals");
@@ -61,11 +63,13 @@ export function Hero({ badge, headline, subtitle, slides }: HeroProps) {
   return (
     <section className="fashion-hero" id="home">
       <div className="fashion-hero-media">
-        <img
-          src={bgImage}
-          alt="SHK Enterprises Luxury Fashion"
-          className="fashion-hero-img"
-        />
+        {bgImage && (
+          <img
+            src={bgImage}
+            alt="SHK Enterprises Luxury Fashion"
+            className="fashion-hero-img"
+          />
+        )}
         <div className="fashion-hero-overlay" />
         <div className="fashion-hero-script-mobile">
           <div className="fashion-hero-script">
@@ -115,6 +119,29 @@ export function Hero({ badge, headline, subtitle, slides }: HeroProps) {
                 <Icon name="arrow-right" style={{ width: "16px", height: "16px" }} />
               </Link>
             </div>
+
+            {activeSlides.length > 1 && (
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "18px" }}>
+                {activeSlides.map((sl, idx) => (
+                  <button
+                    key={sl.id}
+                    type="button"
+                    onClick={() => setCurrentSlideIndex(idx)}
+                    aria-label={`View slide ${idx + 1}`}
+                    style={{
+                      width: safeIndex === idx ? "24px" : "8px",
+                      height: "8px",
+                      borderRadius: "999px",
+                      border: "none",
+                      background: safeIndex === idx ? "#E8C99F" : "rgba(255,255,255,0.4)",
+                      cursor: "pointer",
+                      transition: "all 0.25s ease",
+                      padding: 0,
+                    }}
+                  />
+                ))}
+              </div>
+            )}
 
             <button
               type="button"

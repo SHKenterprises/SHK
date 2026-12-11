@@ -43,3 +43,8 @@ next-env.d.ts
 /data/authStore.json
 /data/categoriesStore.json
 /data/productsStore.json
+/data/ordersStore.json
+/data/visitsStore.json
+/data/testimonialsStore.json
+/data/newsletterStore.json
+/data/contactIssuesStore.json

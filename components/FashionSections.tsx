@@ -493,14 +493,46 @@ export function FashionCatalogSection({
    ========================================================== */
 export function NewsletterBanner() {
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-    setTimeout(() => setSubscribed(false), 4000);
+    const cleaned = email.trim();
+    if (!cleaned || submitting) return;
+
+    setSubmitting(true);
+    setFeedback(null);
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: cleaned }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setFeedback({
+          type: "err",
+          text: data?.error || "Could not subscribe. Please check your email.",
+        });
+      } else {
+        setFeedback({
+          type: "ok",
+          text: data?.message || "Subscribed!",
+        });
+        setEmail("");
+      }
+    } catch {
+      setFeedback({
+        type: "err",
+        text: "Network error. Please try again.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -525,7 +557,20 @@ export function NewsletterBanner() {
             </div>
             <div>
               <h3>Stay in Style</h3>
-              <p>Subscribe to our newsletter for exclusive offers and updates.</p>
+              <p>
+                {feedback ? (
+                  <span
+                    style={{
+                      color: feedback.type === "ok" ? "#E8C99F" : "#fca5a5",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {feedback.text}
+                  </span>
+                ) : (
+                  "Subscribe to our newsletter for exclusive offers and updates."
+                )}
+              </p>
             </div>
           </div>
 
@@ -538,8 +583,14 @@ export function NewsletterBanner() {
               onChange={(e) => setEmail(e.target.value)}
               aria-label="Email address"
             />
-            <button type="submit">
-              <span>{subscribed ? "Subscribed!" : "Subscribe"}</span>
+            <button type="submit" disabled={submitting}>
+              <span>
+                {submitting
+                  ? "Saving..."
+                  : feedback?.type === "ok"
+                  ? "Subscribed"
+                  : "Subscribe"}
+              </span>
               <Icon name="arrow-right" style={{ width: "14px", height: "14px" }} />
             </button>
           </form>

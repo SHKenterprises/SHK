@@ -8,7 +8,55 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Icon } from "@/components/SvgSprite";
-import { getOrderByNumber } from "@/lib/supabaseService";
+
+function getTimelineSteps(status: string) {
+  const normalized = (status || "Pending").toLowerCase();
+  if (normalized === "cancelled") {
+    return [
+      {
+        title: "Order Placed",
+        desc: "Order was received by SHK ENTERPRISES",
+        completed: true,
+      },
+      {
+        title: "Order Cancelled",
+        desc: "This order has been cancelled by store support",
+        completed: true,
+      },
+    ];
+  }
+
+  const stageMap: Record<string, number> = {
+    pending: 1,
+    processing: 2,
+    dispatched: 3,
+    delivered: 4,
+  };
+  const activeStage = stageMap[normalized] || 1;
+
+  return [
+    {
+      title: "Order Placed (Pending)",
+      desc: "Order received by SHK Studio",
+      completed: activeStage >= 1,
+    },
+    {
+      title: "Processing & Quality Check",
+      desc: "Garments steamed, tagged & packed for dispatch",
+      completed: activeStage >= 2,
+    },
+    {
+      title: "Dispatched",
+      desc: "Handed over to apparel courier partner",
+      completed: activeStage >= 3,
+    },
+    {
+      title: "Delivered",
+      desc: "Successfully delivered to shipping address",
+      completed: activeStage >= 4,
+    },
+  ];
+}
 
 function TrackOrderContent() {
   const searchParams = useSearchParams();
@@ -17,67 +65,69 @@ function TrackOrderContent() {
   const [orderInput, setOrderInput] = useState(queryOrderId);
   const [searchedId, setSearchedId] = useState(queryOrderId);
   const [orderData, setOrderData] = useState<any>(null);
+  const [loadingOrder, setLoadingOrder] = useState(false);
 
   useEffect(() => {
-    const targetId = searchedId || localStorage.getItem("shk_latest_order") || "SHK-729415";
-    setOrderInput(targetId);
-    setSearchedId(targetId);
+    const targetId =
+      searchedId ||
+      (typeof window !== "undefined" ? localStorage.getItem("shk_latest_order") : "") ||
+      "";
+    if (!targetId) return;
 
-    try {
-      const saved = localStorage.getItem(`shk_order_${targetId}`);
-      if (saved) {
-        setOrderData(JSON.parse(saved));
-      } else {
-        getOrderByNumber(targetId).then((dbOrder) => {
-          if (dbOrder) {
-            setOrderData({
-              orderId: dbOrder.order_number,
-              date: new Date(dbOrder.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
-              customer: {
-                fullName: dbOrder.customer_name,
-                phone: dbOrder.customer_phone,
-              },
-              shipping: {
-                address: dbOrder.address,
-                city: dbOrder.city,
-                state: dbOrder.state,
-                pinCode: dbOrder.pincode,
-                deliveryMethod: dbOrder.delivery_method,
-              },
-              status: dbOrder.status,
-              trackingNumber: dbOrder.tracking_number,
-              items: dbOrder.items || [],
-            });
+    setOrderInput(targetId);
+    if (!searchedId) setSearchedId(targetId);
+
+    let cancelled = false;
+    setLoadingOrder(true);
+
+    fetch(`/api/orders/track?orderId=${encodeURIComponent(targetId)}`, {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        if (data?.order) {
+          setOrderData({
+            orderId: data.order.order_number,
+            date: new Date(data.order.created_at).toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            }),
+            customer: { fullName: data.order.customer_name },
+            shipping: {
+              city: data.order.city,
+              state: data.order.state,
+              deliveryMethod: data.order.delivery_method,
+            },
+            status: data.order.status || "Pending",
+            trackingNumber: data.order.tracking_number,
+            total: data.order.total,
+            items: data.order.items || [],
+          });
+          setLoadingOrder(false);
+          return;
+        }
+
+        try {
+          const saved = localStorage.getItem(`shk_order_${targetId}`);
+          if (saved) {
+            setOrderData(JSON.parse(saved));
           } else {
-            setOrderData({
-              orderId: targetId,
-              date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
-              customer: {
-                fullName: "Rohan Mehta",
-                phone: "+91 98765 43210",
-              },
-              shipping: {
-                address: "42 Linking Road, Bandra West",
-                city: "Mumbai",
-                state: "Maharashtra",
-                pinCode: "400050",
-                deliveryMethod: "express",
-              },
-              items: [
-                {
-                  product: {
-                    title: "Hackett London White Oxford Shirt",
-                    price: 1499,
-                    image: "/images/hackett-white-shirt.jpeg",
-                  },
-                  quantity: 1,
-                },
-              ],
-            });
+            setOrderData(null);
           }
-        });
-      }
-    } catch {}
+        } catch {
+          setOrderData(null);
+        }
+        setLoadingOrder(false);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadingOrder(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [searchedId]);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -87,32 +137,7 @@ function TrackOrderContent() {
     }
   };
 
-  const steps = [
-    {
-      title: "Order Confirmed",
-      desc: "Order received by SHK Studio",
-      time: "Day 1, 10:15 AM",
-      completed: true,
-    },
-    {
-      title: "Quality Check & Packed",
-      desc: "Garments steamed, tagged & sealed in luxury wrap",
-      time: "Day 1, 02:30 PM",
-      completed: true,
-    },
-    {
-      title: "In Transit",
-      desc: "Dispatched via Express Apparel Courier",
-      time: "Day 2, 08:40 AM",
-      completed: true,
-    },
-    {
-      title: "Out for Delivery",
-      desc: "Arriving at your doorstep soon",
-      time: "Estimated Today",
-      completed: false,
-    },
-  ];
+  const steps = getTimelineSteps(orderData?.status || "Pending");
 
   return (
     <main style={{ backgroundColor: "#FFFFFF", minHeight: "100vh", paddingBottom: "84px" }}>
@@ -167,15 +192,69 @@ function TrackOrderContent() {
             </button>
           </form>
 
-          {orderData && (
+          {loadingOrder ? (
+            <div style={{ padding: "36px 20px", textAlign: "center", color: "#5c5852" }}>
+              Checking order status...
+            </div>
+          ) : !orderData ? (
+            <div
+              style={{
+                background: "#F7F4EF",
+                padding: "36px 24px",
+                borderRadius: "20px",
+                textAlign: "center",
+                border: "1px solid rgba(17,17,17,0.08)",
+              }}
+            >
+              <p style={{ color: "#111111", fontWeight: 700, marginBottom: "8px" }}>
+                {searchedId ? `No order found for #${searchedId}` : "Enter your Order ID above to view status"}
+              </p>
+              <p style={{ color: "#5c5852", fontSize: "0.86rem", marginBottom: "16px" }}>
+                Signed-in customers can also view all orders directly from their Account Orders dashboard.
+              </p>
+              <Link href="/profile?tab=orders" className="btn-luxury-black" style={{ padding: "10px 20px", fontSize: "0.85rem" }}>
+                Go to My Orders
+              </Link>
+            </div>
+          ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "24px" }}>
               <div style={{ background: "#F7F4EF", padding: "26px", borderRadius: "20px", border: "1px solid rgba(17,17,17,0.08)" }}>
-                <div style={{ fontSize: "0.76rem", fontWeight: 700, color: "#5c5852", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                  Order #{orderData.orderId}
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                  <div style={{ fontSize: "0.76rem", fontWeight: 700, color: "#5c5852", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                    Order #{orderData.orderId}
+                  </div>
+                  <span
+                    style={{
+                      padding: "4px 10px",
+                      borderRadius: "999px",
+                      background: "#111111",
+                      color: "#E8C99F",
+                      fontSize: "0.74rem",
+                      fontWeight: 700,
+                    }}
+                  >
+                    {orderData.status || "Pending"}
+                  </span>
                 </div>
-                <h2 style={{ fontSize: "1.35rem", fontWeight: 800, color: "#111111", margin: "6px 0 20px" }}>
+
+                <h2 style={{ fontSize: "1.35rem", fontWeight: 800, color: "#111111", margin: "6px 0 18px" }}>
                   Shipment Timeline
                 </h2>
+
+                {orderData.trackingNumber && (
+                  <div
+                    style={{
+                      background: "#FFFFFF",
+                      padding: "10px 12px",
+                      borderRadius: "10px",
+                      border: "1px solid rgba(17,17,17,0.08)",
+                      fontSize: "0.82rem",
+                      marginBottom: "16px",
+                    }}
+                  >
+                    Tracking ID: <strong>{orderData.trackingNumber}</strong>
+                  </div>
+                )}
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
                   {steps.map((s, idx) => (
@@ -198,7 +277,6 @@ function TrackOrderContent() {
                       <div>
                         <strong style={{ display: "block", color: "#111111", fontSize: "0.94rem" }}>{s.title}</strong>
                         <span style={{ display: "block", color: "#5c5852", fontSize: "0.82rem" }}>{s.desc}</span>
-                        <span style={{ display: "block", color: "#8c857d", fontSize: "0.75rem", marginTop: "2px" }}>{s.time}</span>
                       </div>
                     </div>
                   ))}
@@ -207,35 +285,42 @@ function TrackOrderContent() {
 
               <div style={{ background: "#FFFFFF", padding: "26px", borderRadius: "20px", border: "1px solid rgba(17,17,17,0.1)" }}>
                 <h3 style={{ fontSize: "1.15rem", fontWeight: 800, color: "#111111", marginBottom: "14px" }}>
-                  Delivery Details
+                  Order Summary
                 </h3>
                 <p style={{ fontSize: "0.9rem", color: "#111111", fontWeight: 700, marginBottom: "4px" }}>
                   {orderData.customer?.fullName}
                 </p>
                 <p style={{ fontSize: "0.86rem", color: "#5c5852", lineHeight: 1.5, marginBottom: "18px" }}>
-                  {orderData.shipping?.address}, {orderData.shipping?.city}, {orderData.shipping?.state} {orderData.shipping?.pinCode}
+                  {[orderData.shipping?.city, orderData.shipping?.state].filter(Boolean).join(", ")}
+                  {orderData.date ? ` · Placed ${orderData.date}` : ""}
                 </p>
 
                 <h4 style={{ fontSize: "0.9rem", fontWeight: 700, color: "#111111", marginBottom: "10px" }}>
                   Items in Package
                 </h4>
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                  {(orderData.items || []).map((it: any, i: number) => (
-                    <div key={i} style={{ display: "flex", alignItems: "center", gap: "12px", background: "#F7F4EF", padding: "10px", borderRadius: "12px" }}>
-                      <img
-                        src={it.product?.image || "/images/hackett-white-shirt.jpeg"}
-                        alt={it.product?.title || "Item"}
-                        style={{ width: "48px", height: "48px", borderRadius: "8px", objectFit: "cover" }}
-                      />
-                      <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: "0.86rem", fontWeight: 700, color: "#111111" }}>{it.product?.title}</div>
-                        <div style={{ fontSize: "0.76rem", color: "#5c5852" }}>Qty: {it.quantity}</div>
+                  {(orderData.items || []).map((it: any, i: number) => {
+                    const img = it.image || it.product?.image || "/images/polo-street-editorial.jpeg";
+                    const title = it.title || it.product?.title || "SHK Garment";
+                    const qty = it.quantity || 1;
+                    const price = it.price ?? it.product?.price ?? 0;
+                    return (
+                      <div key={i} style={{ display: "flex", alignItems: "center", gap: "12px", background: "#F7F4EF", padding: "10px", borderRadius: "12px" }}>
+                        <img
+                          src={img}
+                          alt={title}
+                          style={{ width: "48px", height: "48px", borderRadius: "8px", objectFit: "cover", objectPosition: "top center" }}
+                        />
+                        <div style={{ flex: 1 }}>
+                          <div style={{ fontSize: "0.86rem", fontWeight: 700, color: "#111111" }}>{title}</div>
+                          <div style={{ fontSize: "0.76rem", color: "#5c5852" }}>Qty: {qty}</div>
+                        </div>
+                        <strong style={{ fontSize: "0.9rem", color: "#111111" }}>
+                          ₹{(price * qty).toLocaleString("en-IN")}
+                        </strong>
                       </div>
-                      <strong style={{ fontSize: "0.9rem", color: "#111111" }}>
-                        ₹{((it.product?.price || 0) * (it.quantity || 1)).toLocaleString("en-IN")}
-                      </strong>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>

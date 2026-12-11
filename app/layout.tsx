@@ -4,6 +4,7 @@ import { SvgSprite } from "@/components/SvgSprite";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistDrawer } from "@/components/WishlistDrawer";
 import { AuthProvider } from "@/context/AuthContext";
+import { VisitTracker } from "@/components/VisitTracker";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://shkenterprises.in"),
@@ -48,6 +49,7 @@ export default function RootLayout({
         <AuthProvider>
           <CartProvider>
             <SvgSprite />
+            <VisitTracker />
             <WishlistDrawer />
             {children}
           </CartProvider>

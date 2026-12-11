@@ -10,7 +10,6 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { Icon } from "@/components/SvgSprite";
-import { createOrder } from "@/lib/supabaseService";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -34,6 +33,7 @@ export default function CheckoutPage() {
   const [deliveryMethod, setDeliveryMethod] = useState<"standard" | "express">("standard");
   const [paymentMethod, setPaymentMethod] = useState<"upi" | "cod">("upi");
   const [submitting, setSubmitting] = useState(false);
+  const [orderError, setOrderError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -55,58 +55,85 @@ export default function CheckoutPage() {
     e.preventDefault();
     if (items.length === 0) return;
 
+    setOrderError(null);
     setSubmitting(true);
     const orderId = "SHK-" + Math.floor(100000 + Math.random() * 900000);
-    const orderData = {
-      orderId,
-      date: new Date().toISOString(),
-      customer: { fullName, phone, email },
-      shipping: {
-        address,
-        city,
-        state,
-        pinCode,
-        deliveryMethod,
-        shippingFee: finalShippingFee,
-      },
-      payment: {
-        method: paymentMethod,
-        subtotal,
-        discountAmount,
-        couponCode: appliedCoupon?.code,
-        total: finalTotal,
-      },
-      items,
-    };
+    const normalizedItems = items.map((it) => ({
+      productId: it.product.id,
+      slug: it.product.slug,
+      title: it.product.title,
+      image: it.product.image,
+      price: it.product.price,
+      quantity: it.quantity,
+      category: it.product.category,
+    }));
 
     try {
-      localStorage.setItem(`shk_order_${orderId}`, JSON.stringify(orderData));
-      localStorage.setItem("shk_latest_order", orderId);
-    } catch {}
-
-    try {
-      await createOrder({
-        orderNumber: orderId,
-        userId: user?.id,
-        customerName: fullName,
-        customerEmail: email || "guest@shkenterprises.in",
-        customerPhone: phone,
-        address,
-        city,
-        state,
-        pincode: pinCode,
-        deliveryMethod,
-        paymentMethod,
-        subtotal,
-        discount: discountAmount,
-        shippingFee: finalShippingFee,
-        total: finalTotal,
-        items,
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderNumber: orderId,
+          userId: user?.id || null,
+          customerName: fullName,
+          customerEmail: email || user?.email || "guest@shkenterprises.in",
+          customerPhone: phone,
+          address,
+          city,
+          state,
+          pincode: pinCode,
+          deliveryMethod,
+          paymentMethod,
+          subtotal,
+          discount: discountAmount,
+          shippingFee: finalShippingFee,
+          total: finalTotal,
+          items: normalizedItems,
+        }),
       });
-    } catch {}
 
-    clearCart();
-    router.push(`/order-success?orderId=${orderId}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setOrderError(data?.error || "Could not place your order. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+
+      const confirmedId = data?.order?.order_number || orderId;
+      const orderData = {
+        orderId: confirmedId,
+        date: data?.order?.created_at || new Date().toISOString(),
+        status: data?.order?.status || "Pending",
+        customer: { fullName, phone, email: email || user?.email || "" },
+        shipping: {
+          address,
+          city,
+          state,
+          pinCode,
+          deliveryMethod,
+          shippingFee: finalShippingFee,
+        },
+        payment: {
+          method: paymentMethod,
+          subtotal,
+          discountAmount,
+          couponCode: appliedCoupon?.code,
+          total: finalTotal,
+        },
+        items,
+      };
+
+      try {
+        localStorage.setItem(`shk_order_${confirmedId}`, JSON.stringify(orderData));
+        localStorage.setItem("shk_latest_order", confirmedId);
+      } catch {}
+
+      clearCart();
+      router.push(`/order-success?orderId=${encodeURIComponent(confirmedId)}`);
+    } catch {
+      setOrderError("Network error while placing your order. Please try again.");
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -296,6 +323,23 @@ export default function CheckoutPage() {
                       <span>₹{finalTotal.toLocaleString("en-IN")}</span>
                     </div>
                   </div>
+
+                  {orderError && (
+                    <div
+                      style={{
+                        background: "#fef2f2",
+                        border: "1px solid #fecaca",
+                        color: "#b91c1c",
+                        padding: "10px 14px",
+                        borderRadius: "10px",
+                        fontSize: "0.84rem",
+                        fontWeight: 600,
+                        marginBottom: "14px",
+                      }}
+                    >
+                      {orderError}
+                    </div>
+                  )}
 
                   <button type="submit" disabled={submitting} className="btn-champagne" style={{ width: "100%", padding: "14px 20px" }}>
                     <span>{submitting ? "Placing Order..." : `Place Order (₹${finalTotal.toLocaleString("en-IN")})`}</span>

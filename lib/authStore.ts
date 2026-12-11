@@ -217,3 +217,27 @@ export async function updateUserRecord(
   }
   return updated;
 }
+
+export async function listAllUsers(): Promise<{
+  users: PublicUser[];
+  source: "supabase" | "local";
+}> {
+  const sb = await supabaseUserFetch<UserRecord[]>(
+    "user?select=id,name,email,phone,address,city,state,pincode,role,is_active,created_at,updated_at&order=created_at.desc"
+  );
+  if (sb.ok && Array.isArray(sb.data)) {
+    return {
+      users: sb.data.map(sanitizeUser),
+      source: "supabase",
+    };
+  }
+
+  const db = readLocalStore();
+  const sorted = [...db.users]
+    .sort(
+      (a, b) =>
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    )
+    .map(sanitizeUser);
+  return { users: sorted, source: "local" };
+}
