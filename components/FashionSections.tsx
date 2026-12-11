@@ -1,41 +1,16 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { Product, PRODUCTS, CLOTHING_CATEGORIES } from "@/data/products";
-import { getProducts } from "@/lib/supabaseService";
+import { Product } from "@/data/products";
+import { useStoreProducts } from "@/lib/useProducts";
+import { useStoreCategories } from "@/lib/useCategories";
 import { useCart } from "@/context/CartContext";
 import { Icon } from "./SvgSprite";
 import { ProductQuickView } from "./ProductQuickView";
 
-const CLOTHING_CATEGORY_IDS = new Set([
-  "mens",
-  "oxford",
-  "linen",
-  "corduroy",
-  "slimfit",
-  "packs",
-]);
-
 function useClothingProducts() {
-  const [products, setProducts] = useState<Product[]>(PRODUCTS);
-
-  useEffect(() => {
-    getProducts()
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          const clothingOnly = data.filter((p) =>
-            CLOTHING_CATEGORY_IDS.has((p.category || "").toLowerCase())
-          );
-          if (clothingOnly.length > 0) {
-            setProducts(clothingOnly);
-          }
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  return products;
+  return useStoreProducts();
 }
 
 /* ==========================================================
@@ -62,7 +37,7 @@ export function FashionProductCard({
   return (
     <div className="fashion-product-card" onClick={() => onSelect(product)}>
       <div className="fashion-product-img-wrap">
-        <img src={product.image} alt={product.title} />
+        <img src={product.image || "/images/polo-street-editorial.jpeg"} alt={product.title} />
         <button
           type="button"
           onClick={(e) => {
@@ -220,6 +195,8 @@ export function CategoryCollections({
   activeCategory: string;
   onSelectCategory?: (cat: string) => void;
 }) {
+  const categories = useStoreCategories();
+
   return (
     <section className="fashion-collections-section" id="collections">
       <div className="container">
@@ -236,18 +213,18 @@ export function CategoryCollections({
         </div>
 
         <div className="fashion-collections-grid">
-          {CLOTHING_CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <Link
               key={cat.id}
-              href={`/collections?category=${cat.id}`}
+              href={`/collections?category=${encodeURIComponent(cat.slug || cat.id)}`}
               className={`fashion-collection-card ${
-                activeCategory === cat.id ? "active" : ""
+                activeCategory === cat.id || activeCategory === cat.slug ? "active" : ""
               }`}
             >
-              <img src={cat.image} alt={cat.label} />
+              <img src={cat.image || "/images/polo-street-editorial.jpeg"} alt={cat.name} />
               <div className="fashion-collection-overlay">
                 <span className="fashion-collection-label">
-                  {cat.label}
+                  {cat.name}
                   <Icon
                     name="arrow-right"
                     style={{ width: "14px", height: "14px" }}
@@ -422,7 +399,7 @@ export function AboutAndBestsellers({
                   onClick={() => setQuickViewProduct(item)}
                 >
                   <img
-                    src={item.image}
+                    src={item.image || "/images/polo-street-editorial.jpeg"}
                     alt={item.title}
                     style={{ objectPosition: "top center" }}
                   />

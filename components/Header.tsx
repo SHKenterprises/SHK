@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { getUserDisplayFromEmail } from "@/lib/userDisplay";
+import { useStoreCategories } from "@/lib/useCategories";
 import { Icon } from "./SvgSprite";
 
 interface HeaderProps {
@@ -20,6 +21,7 @@ export function Header({ onSearch }: HeaderProps) {
 
   const { itemCount, wishlist } = useCart();
   const { user, logout } = useAuth();
+  const categories = useStoreCategories();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -189,24 +191,15 @@ export function Header({ onSearch }: HeaderProps) {
                     <Icon name="arrow-right" style={{ width: "13px", height: "13px" }} />
                   </Link>
                   <div className="fashion-nav-dropdown-divider" />
-                  <Link href="/collections?category=mens" onClick={closeAll}>
-                    <span>Men&apos;s Wear</span>
-                  </Link>
-                  <Link href="/collections?category=oxford" onClick={closeAll}>
-                    <span>Oxford Shirts</span>
-                  </Link>
-                  <Link href="/collections?category=linen" onClick={closeAll}>
-                    <span>Linen Shirts</span>
-                  </Link>
-                  <Link href="/collections?category=corduroy" onClick={closeAll}>
-                    <span>Corduroy Shirts</span>
-                  </Link>
-                  <Link href="/collections?category=slimfit" onClick={closeAll}>
-                    <span>Slim Fit</span>
-                  </Link>
-                  <Link href="/collections?category=packs" onClick={closeAll}>
-                    <span>Signature Edit</span>
-                  </Link>
+                  {categories.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      href={`/collections?category=${encodeURIComponent(cat.slug || cat.id)}`}
+                      onClick={closeAll}
+                    >
+                      <span>{cat.name}</span>
+                    </Link>
+                  ))}
                 </div>
               )}
             </li>

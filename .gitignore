@@ -41,3 +41,5 @@ next-env.d.ts
 # local scratch & auth fallback store
 /scratch/
 /data/authStore.json
+/data/categoriesStore.json
+/data/productsStore.json

@@ -7,23 +7,17 @@ import { TopBar } from "@/components/TopBar";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { Icon } from "@/components/SvgSprite";
 import { ProductQuickView } from "@/components/ProductQuickView";
 import { FashionProductCard } from "@/components/FashionSections";
-import { PRODUCTS, CLOTHING_CATEGORIES, Product } from "@/data/products";
-
-const COLLECTION_DESCRIPTIONS: Record<string, string> = {
-  mens: "Garment-washed cotton shirts, oversized luxury tees, and timeless everyday menswear essentials.",
-  oxford: "Crisp button-down collar cotton Oxford shirts tailored in breathable long-staple weaves.",
-  linen: "Lightweight textured linen-cotton shirts across 8 refreshing shades for effortless warm-weather elegance.",
-  corduroy: "Imported fine-wale cotton corduroy shirts with soft touch and lasting structured drape.",
-  slimfit: "Modern slim-fit textured linen blends designed for a sharp, tailored everyday silhouette.",
-  packs: "Curated multi-shade Heritage shirt collections spanning earthy, olive, champagne, and monochrome tones.",
-};
+import { Product } from "@/data/products";
+import { useStoreCategories } from "@/lib/useCategories";
+import { useStoreProducts } from "@/lib/useProducts";
 
 function CollectionsInner() {
   const searchParams = useSearchParams();
   const initialCat = searchParams.get("category") || "all";
+  const categories = useStoreCategories();
+  const products = useStoreProducts();
 
   const [activeCategory, setActiveCategory] = useState(initialCat);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -35,8 +29,8 @@ function CollectionsInner() {
 
   const filteredProducts =
     activeCategory === "all"
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.category === activeCategory);
+      ? products
+      : products.filter((p) => p.category === activeCategory);
 
   return (
       <main style={{ backgroundColor: "#FFFFFF", minHeight: "100vh" }}>
@@ -60,81 +54,60 @@ function CollectionsInner() {
           </div>
         </section>
 
-        {/* 6 Visual Collection Cards */}
-        <section style={{ padding: "40px 0 36px", backgroundColor: "#FFFFFF" }}>
+        {/* Image-Only Compact Collection Cards */}
+        <section style={{ padding: "32px 0 28px", backgroundColor: "#FFFFFF" }}>
           <div className="container">
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",
-                gap: "20px",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(175px, 100%), 1fr))",
+                gap: "14px",
               }}
             >
-              {CLOTHING_CATEGORIES.map((cat) => {
-                const count = PRODUCTS.filter((p) => p.category === cat.id).length;
-                const isSelected = activeCategory === cat.id;
+              {categories.map((cat) => {
+                const catKey = cat.slug || cat.id;
+                const isSelected = activeCategory === catKey;
 
                 return (
                   <button
                     key={cat.id}
                     type="button"
+                    aria-label={cat.name}
+                    title={cat.name}
                     onClick={() => {
-                      setActiveCategory(isSelected ? "all" : cat.id);
+                      setActiveCategory(isSelected ? "all" : catKey);
                       const grid = document.getElementById("collection-pieces");
                       if (grid) grid.scrollIntoView({ behavior: "smooth" });
                     }}
                     style={{
-                      background: "#FFFFFF",
+                      background: "#F7F4EF",
                       border: isSelected
                         ? "2px solid #111111"
                         : "1px solid rgba(17,17,17,0.08)",
-                      borderRadius: "20px",
+                      borderRadius: "14px",
                       overflow: "hidden",
                       padding: 0,
-                      textAlign: "left",
                       cursor: "pointer",
+                      aspectRatio: "4 / 3",
                       boxShadow: isSelected
-                        ? "0 16px 34px rgba(17,17,17,0.12)"
-                        : "0 6px 20px rgba(17,17,17,0.04)",
-                      transition: "transform 0.25s ease, box-shadow 0.25s ease",
-                      display: "flex",
-                      flexDirection: "column",
+                        ? "0 12px 26px rgba(17,17,17,0.14)"
+                        : "0 4px 14px rgba(17,17,17,0.05)",
+                      transition: "transform 0.22s ease, box-shadow 0.22s ease",
+                      display: "block",
+                      width: "100%",
                     }}
                   >
-                    <div style={{ position: "relative", aspectRatio: "16 / 11", overflow: "hidden", width: "100%", background: "#F7F4EF" }}>
-                      <img
-                        src={cat.image}
-                        alt={cat.label}
-                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                      />
-                      <span
-                        style={{
-                          position: "absolute",
-                          top: "12px",
-                          right: "12px",
-                          background: isSelected ? "#E8C99F" : "rgba(17,17,17,0.84)",
-                          color: isSelected ? "#111111" : "#FFFFFF",
-                          fontSize: "0.72rem",
-                          fontWeight: 700,
-                          padding: "4px 10px",
-                          borderRadius: "999px",
-                        }}
-                      >
-                        {count} {count === 1 ? "Style" : "Styles"}
-                      </span>
-                    </div>
-
-                    <div style={{ padding: "18px 20px 20px", flex: 1, display: "flex", flexDirection: "column", gap: "8px" }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                        <h2 style={{ fontSize: "1.15rem", fontWeight: 800, color: "#111111", margin: 0 }}>
-                          {cat.label}
-                        </h2>
-                        <Icon name="arrow-right" style={{ width: "16px", height: "16px", color: "#111111" }} />
-                      </div>
-                      <p style={{ fontSize: "0.84rem", color: "#5c5852", lineHeight: 1.5, margin: 0 }}>
-                        {COLLECTION_DESCRIPTIONS[cat.id]}
-                      </p>
-                    </div>
+                    <img
+                      src={cat.image || "/images/polo-street-editorial.jpeg"}
+                      alt={cat.name}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        objectPosition: "top center",
+                        display: "block",
+                      }}
+                    />
                   </button>
                 );
               })}
@@ -159,7 +132,7 @@ function CollectionsInner() {
                 <h2 style={{ fontSize: "1.55rem", fontWeight: 800, color: "#111111", margin: 0 }}>
                   {activeCategory === "all"
                     ? "All Collection Pieces"
-                    : `${CLOTHING_CATEGORIES.find((c) => c.id === activeCategory)?.label || ""} Edit`}
+                    : `${categories.find((c) => c.id === activeCategory || c.slug === activeCategory)?.name || ""} Edit`}
                 </h2>
                 <p style={{ color: "#5c5852", fontSize: "0.88rem", marginTop: "4px" }}>
                   Showing {filteredProducts.length} curated garments
@@ -174,16 +147,19 @@ function CollectionsInner() {
                 >
                   All
                 </button>
-                {CLOTHING_CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setActiveCategory(cat.id)}
-                    className={`fashion-pill-tab ${activeCategory === cat.id ? "active" : ""}`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
+                {categories.map((cat) => {
+                  const catKey = cat.slug || cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setActiveCategory(catKey)}
+                      className={`fashion-pill-tab ${activeCategory === catKey ? "active" : ""}`}
+                    >
+                      {cat.name}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

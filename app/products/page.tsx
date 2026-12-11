@@ -10,45 +10,23 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Icon } from "@/components/SvgSprite";
 import { ProductQuickView } from "@/components/ProductQuickView";
 import { FashionProductCard } from "@/components/FashionSections";
-import { PRODUCTS, CLOTHING_CATEGORIES, Product } from "@/data/products";
-import { getProducts } from "@/lib/supabaseService";
-
-const CLOTHING_CATEGORY_IDS = new Set([
-  "mens",
-  "oxford",
-  "linen",
-  "corduroy",
-  "slimfit",
-  "packs",
-]);
+import { Product } from "@/data/products";
+import { useStoreCategories } from "@/lib/useCategories";
+import { useStoreProducts } from "@/lib/useProducts";
 
 function ShopCatalogInner() {
   const searchParams = useSearchParams();
+  const categories = useStoreCategories();
+  const productsList = useStoreProducts();
   const initialCategory = searchParams.get("category") || "all";
   const initialFilter = searchParams.get("filter") || "all";
   const initialSearch = searchParams.get("search") || "";
 
-  const [productsList, setProductsList] = useState<Product[]>(PRODUCTS);
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [activeFilter, setActiveFilter] = useState(initialFilter);
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [sortBy, setSortBy] = useState<"recommended" | "price-asc" | "price-desc" | "rating">("recommended");
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
-
-  useEffect(() => {
-    getProducts()
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          const clothingOnly = data.filter((p) =>
-            CLOTHING_CATEGORY_IDS.has((p.category || "").toLowerCase())
-          );
-          if (clothingOnly.length > 0) {
-            setProductsList(clothingOnly);
-          }
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   useEffect(() => {
     const cat = searchParams.get("category");
@@ -136,21 +114,24 @@ function ShopCatalogInner() {
                 >
                   All Clothing ({productsList.length})
                 </button>
-                {CLOTHING_CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveCategory(cat.id);
-                      setActiveFilter("all");
-                    }}
-                    className={`fashion-pill-tab ${
-                      activeCategory === cat.id ? "active" : ""
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
+                {categories.map((cat) => {
+                  const catKey = cat.slug || cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveCategory(catKey);
+                        setActiveFilter("all");
+                      }}
+                      className={`fashion-pill-tab ${
+                        activeCategory === catKey ? "active" : ""
+                      }`}
+                    >
+                      {cat.name}
+                    </button>
+                  );
+                })}
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Icon } from "./SvgSprite";
 
 interface ImageKitUploadProps {
@@ -13,10 +13,10 @@ interface ImageKitUploadProps {
 }
 
 export function ImageKitUpload({
-  label = "Upload Image or Video (Stored on ImageKit CDN)",
-  folder = "/products",
+  label = "Category Image (ImageKit)",
+  folder = "/categories",
   currentUrl = "",
-  accept = "image/*,video/*",
+  accept = "image/*",
   onUploaded,
   onRemove,
 }: ImageKitUploadProps) {
@@ -26,6 +26,14 @@ export function ImageKitUpload({
   const [manualMode, setManualMode] = useState(false);
   const [manualInput, setManualInput] = useState(currentUrl);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setPreviewUrl(currentUrl || "");
+    setManualInput(currentUrl || "");
+    if (!currentUrl) {
+      setManualMode(false);
+    }
+  }, [currentUrl]);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -47,15 +55,14 @@ export function ImageKitUpload({
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.error || "Failed to upload file to ImageKit");
+        throw new Error(data.error || "Failed to upload image to ImageKit.");
       }
 
       setPreviewUrl(data.url);
       setManualInput(data.url);
       onUploaded(data.url, data.fileType);
     } catch (err: any) {
-      console.error("ImageKit upload error:", err);
-      setUploadError(err.message || "Upload failed. Please check network.");
+      setUploadError(err.message || "Upload failed. Please try again.");
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -77,19 +84,37 @@ export function ImageKitUpload({
   };
 
   const isVideo = previewUrl.match(/\.(mp4|webm|mov|m4v)(\?.*)?$/i);
+  const inputId = `ik-upload-input-${folder.replace(/[^a-z0-9]/gi, "-")}`;
 
   return (
-    <div style={{ marginTop: "10px", marginBottom: "16px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-        <label style={{ fontSize: "0.78rem", color: "#94a3b8", fontWeight: 700 }}>
+    <div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "6px",
+          gap: "8px",
+          flexWrap: "wrap",
+        }}
+      >
+        <label style={{ fontSize: "0.8rem", color: "#111111", fontWeight: 700 }}>
           {label}
         </label>
         <button
           type="button"
-          onClick={() => setManualMode(!manualMode)}
-          style={{ background: "none", border: "none", color: "var(--primary)", fontSize: "0.72rem", fontWeight: 700, cursor: "pointer", textDecoration: "underline" }}
+          onClick={() => setManualMode((prev) => !prev)}
+          style={{
+            background: "none",
+            border: "none",
+            color: "#5c5852",
+            fontSize: "0.75rem",
+            fontWeight: 700,
+            cursor: "pointer",
+            textDecoration: "underline",
+          }}
         >
-          {manualMode ? "Upload File" : "Paste ImageKit URL"}
+          {manualMode ? "Upload Image File" : "Paste ImageKit URL"}
         </button>
       </div>
 
@@ -99,26 +124,27 @@ export function ImageKitUpload({
             type="text"
             value={manualInput}
             onChange={(e) => setManualInput(e.target.value)}
-            placeholder="https://ik.imagekit.io/lv0h5ou9z/..."
+            placeholder="https://ik.imagekit.io/..."
             style={{
               flex: 1,
-              backgroundColor: "rgba(255, 255, 255, 0.05)",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
-              borderRadius: "8px",
+              backgroundColor: "#FFFFFF",
+              border: "1px solid rgba(17,17,17,0.16)",
+              borderRadius: "10px",
               padding: "10px 12px",
-              color: "#ffffff",
+              color: "#111111",
               fontSize: "0.85rem",
+              boxSizing: "border-box",
             }}
           />
           <button
             type="button"
             onClick={handleApplyManual}
             style={{
-              backgroundColor: "var(--primary)",
-              color: "#ffffff",
+              backgroundColor: "#111111",
+              color: "#E8C99F",
               border: "none",
-              borderRadius: "8px",
-              padding: "0 14px",
+              borderRadius: "10px",
+              padding: "0 16px",
               fontWeight: 700,
               fontSize: "0.8rem",
               cursor: "pointer",
@@ -130,14 +156,13 @@ export function ImageKitUpload({
       ) : previewUrl ? (
         <div
           style={{
-            position: "relative",
             borderRadius: "12px",
-            border: "1px solid rgba(249, 87, 22, 0.3)",
-            backgroundColor: "#06090e",
-            padding: "12px",
+            border: "1px solid rgba(17,17,17,0.14)",
+            backgroundColor: "#FFFFFF",
+            padding: "10px 12px",
             display: "flex",
             alignItems: "center",
-            gap: "14px",
+            gap: "12px",
           }}
         >
           {isVideo ? (
@@ -148,45 +173,35 @@ export function ImageKitUpload({
               muted
               playsInline
               style={{
-                width: "64px",
-                height: "64px",
+                width: "52px",
+                height: "52px",
                 objectFit: "cover",
                 borderRadius: "8px",
-                backgroundColor: "#000",
+                backgroundColor: "#F7F4EF",
               }}
             />
           ) : (
             <img
               src={previewUrl}
-              alt="Uploaded Asset"
+              alt="Category preview"
               style={{
-                width: "64px",
-                height: "64px",
+                width: "52px",
+                height: "52px",
                 objectFit: "cover",
                 borderRadius: "8px",
-                backgroundColor: "#000",
+                backgroundColor: "#F7F4EF",
+                border: "1px solid rgba(17,17,17,0.08)",
               }}
             />
           )}
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "4px" }}>
-              <span
-                style={{
-                  display: "inline-block",
-                  width: "8px",
-                  height: "8px",
-                  borderRadius: "50%",
-                  backgroundColor: "#10b981",
-                }}
-              />
-              <span style={{ fontSize: "0.75rem", fontWeight: 800, color: "#10b981" }}>
-                Stored on ImageKit CDN
-              </span>
+            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "#065f46", marginBottom: "2px" }}>
+              Image Ready (ImageKit)
             </div>
             <div
               style={{
-                fontSize: "0.74rem",
-                color: "#94a3b8",
+                fontSize: "0.73rem",
+                color: "#5c5852",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
                 whiteSpace: "nowrap",
@@ -199,17 +214,18 @@ export function ImageKitUpload({
             type="button"
             onClick={handleRemove}
             style={{
-              background: "rgba(239, 68, 68, 0.15)",
-              border: "1px solid rgba(239, 68, 68, 0.3)",
-              color: "#ef4444",
+              background: "#fef2f2",
+              border: "1px solid #fecaca",
+              color: "#b91c1c",
               borderRadius: "8px",
               padding: "6px 10px",
-              fontSize: "0.75rem",
+              fontSize: "0.74rem",
               fontWeight: 700,
               cursor: "pointer",
+              flexShrink: 0,
             }}
           >
-            Change
+            Remove
           </button>
         </div>
       ) : (
@@ -220,58 +236,36 @@ export function ImageKitUpload({
             accept={accept}
             onChange={handleFileChange}
             style={{ display: "none" }}
-            id={`ik-upload-input-${folder.replace(/[^a-z0-9]/gi, "-")}`}
+            id={inputId}
           />
           <label
-            htmlFor={`ik-upload-input-${folder.replace(/[^a-z0-9]/gi, "-")}`}
+            htmlFor={inputId}
             style={{
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              padding: "20px",
-              border: "2px dashed rgba(255, 255, 255, 0.15)",
+              padding: "18px 14px",
+              border: "1.5px dashed rgba(17, 17, 17, 0.25)",
               borderRadius: "12px",
-              backgroundColor: "rgba(255, 255, 255, 0.02)",
+              backgroundColor: "#FFFFFF",
               cursor: uploading ? "wait" : "pointer",
+              textAlign: "center",
               transition: "border-color 0.2s, background-color 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "var(--primary)";
-              e.currentTarget.style.backgroundColor = "rgba(249, 87, 22, 0.04)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.15)";
-              e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.02)";
             }}
           >
             {uploading ? (
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", color: "var(--primary)" }}>
-                <span
-                  style={{
-                    display: "inline-block",
-                    width: "18px",
-                    height: "18px",
-                    border: "2px solid var(--primary)",
-                    borderTopColor: "transparent",
-                    borderRadius: "50%",
-                    animation: "spin 0.8s linear infinite",
-                  }}
-                />
-                <span style={{ fontSize: "0.85rem", fontWeight: 700 }}>
-                  Uploading asset to ImageKit CDN...
-                </span>
-              </div>
+              <span style={{ fontSize: "0.84rem", fontWeight: 700, color: "#111111" }}>
+                Uploading image to ImageKit...
+              </span>
             ) : (
               <>
-                <div style={{ color: "var(--primary)", marginBottom: "6px" }}>
-                  <Icon name="package" style={{ width: "24px", height: "24px" }} />
+                <Icon name="package" style={{ width: "22px", height: "22px", color: "#111111", marginBottom: "6px" }} />
+                <div style={{ fontSize: "0.84rem", fontWeight: 700, color: "#111111" }}>
+                  Click to upload image to ImageKit
                 </div>
-                <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#ffffff" }}>
-                  Click or drag file to upload to ImageKit
-                </div>
-                <div style={{ fontSize: "0.72rem", color: "#64748b", marginTop: "2px" }}>
-                  Supports high-res PNG, JPG, WebP, and MP4 videos (folder: {folder})
+                <div style={{ fontSize: "0.72rem", color: "#5c5852", marginTop: "2px" }}>
+                  JPG, PNG, WebP · Folder: {folder}
                 </div>
               </>
             )}
@@ -280,8 +274,8 @@ export function ImageKitUpload({
       )}
 
       {uploadError && (
-        <div style={{ marginTop: "6px", fontSize: "0.75rem", color: "#ef4444" }}>
-          âš  {uploadError}
+        <div style={{ marginTop: "6px", fontSize: "0.75rem", fontWeight: 600, color: "#b91c1c" }}>
+          {uploadError}
         </div>
       )}
     </div>
